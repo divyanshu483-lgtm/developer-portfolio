@@ -4,6 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>JARVIS — Divyanshu</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#020610">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="JARVIS">
+<link rel="icon" href="orb.svg" type="image/svg+xml">
 <style>
   * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
   body { background:#020610; color:#cfe9ff; font-family:'Segoe UI', system-ui, sans-serif;
@@ -635,6 +642,11 @@ if (!geminiKey()) $("#keyPanel").hidden = false;
 })();
 
 try { speechSynthesis.getVoices(); } catch(e){}
+
+/* app ki tarah chalane ke liye service worker */
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js").catch(() => {});
+}
 </script>
 </body>
 </html>
