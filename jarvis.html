@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>JARVIS — Divyanshu</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body { background:#020610; color:#cfe9ff; font-family:'Segoe UI', system-ui, sans-serif;
+         min-height:100vh; display:flex; flex-direction:column; align-items:center;
+         overflow-x:hidden; }
+  h1 { margin-top:22px; letter-spacing:8px; font-weight:300; font-size:26px; color:#7fd4ff;
+       text-shadow:0 0 18px rgba(0,180,255,.8); }
+  .sub { font-size:12px; color:#5f87a8; letter-spacing:2px; margin-top:4px; }
+  /* ---------- ORB ---------- */
+  .orb-wrap { position:relative; width:250px; height:250px; margin-top:34px; flex:none; }
+  .ring { position:absolute; inset:0; border-radius:50%; }
+  .r1 { border:2px dashed rgba(0,180,255,.45); animation:spin 24s linear infinite; }
+  .r2 { inset:20px; border:2px solid rgba(0,180,255,.18); border-top-color:#00b4ff;
+        animation:spin 9s linear infinite reverse; }
+  .r3 { inset:44px; border:1px solid rgba(127,212,255,.35); border-bottom-color:#7fd4ff;
+        animation:spin 14s linear infinite; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+  .orb { position:absolute; inset:66px; border-radius:50%;
+         background:radial-gradient(circle at 38% 34%, #bfeaff 0%, #38b6ff 26%, #0a5cff 55%, #031b4d 100%);
+         box-shadow:0 0 45px rgba(0,140,255,.85), inset 0 0 34px rgba(255,255,255,.35);
+         animation:breathe 3.4s ease-in-out infinite; }
+  @keyframes breathe { 0%,100%{transform:scale(1);} 50%{transform:scale(1.05);} }
+  body[data-state="listening"] .orb { animation:breathe 1.1s ease-in-out infinite;
+         box-shadow:0 0 70px rgba(0,220,255,1), inset 0 0 40px rgba(255,255,255,.5); }
+  body[data-state="speaking"] .orb { background:radial-gradient(circle at 38% 34%, #eaffbf 0%, #7dff8a 25%, #0aa84f 55%, #034d24 100%);
+         box-shadow:0 0 60px rgba(0,255,140,.7), inset 0 0 34px rgba(255,255,255,.35); }
+  body[data-state="thinking"] .orb { background:radial-gradient(circle at 38% 34%, #ffe9bf 0%, #ffb84d 28%, #ff7b00 58%, #4d2600 100%);
+         box-shadow:0 0 60px rgba(255,150,0,.7), inset 0 0 34px rgba(255,255,255,.3); }
+  body[data-state="angry"] .orb { background:radial-gradient(circle at 38% 34%, #ffc4bf 0%, #ff5d4d 28%, #c40a0a 58%, #4d0000 100%);
+         box-shadow:0 0 60px rgba(255,40,0,.75), inset 0 0 34px rgba(255,255,255,.3); }
+  /* crystal ke andar ghoomti roshni + chamak */
+  .core { position:absolute; inset:0; border-radius:50%; mix-blend-mode:screen;
+          background:conic-gradient(from 0deg, transparent 0deg, rgba(255,255,255,.5) 30deg,
+                     transparent 90deg, rgba(0,255,255,.35) 160deg, transparent 220deg,
+                     rgba(255,255,255,.3) 300deg, transparent 360deg);
+          animation:spin 9s linear infinite; }
+  .core2 { position:absolute; inset:0; border-radius:50%; mix-blend-mode:screen;
+          background:conic-gradient(from 180deg, transparent 0deg, rgba(140,200,255,.35) 50deg,
+                     transparent 120deg, rgba(255,255,255,.22) 240deg, transparent 320deg);
+          animation:spin 17s linear infinite reverse; }
+  .sp { position:absolute; width:5px; height:5px; border-radius:50%; background:#dff6ff;
+        box-shadow:0 0 8px 2px rgba(160,230,255,.9); animation:floaty 4s ease-in-out infinite; }
+  .s1{ top:16%; left:26%; } .s2{ top:30%; right:18%; animation-delay:1s; }
+  .s3{ bottom:22%; left:20%; animation-delay:2s; } .s4{ bottom:14%; right:30%; animation-delay:.5s; }
+  .s5{ top:52%; left:10%; animation-delay:1.6s; }
+  @keyframes floaty { 0%,100%{ transform:translateY(0); opacity:.55; } 50%{ transform:translateY(-9px); opacity:1; } }
+  /* password gate */
+  #gate { position:fixed; inset:0; background:rgba(1,4,12,.97); z-index:50; display:flex;
+          flex-direction:column; align-items:center; justify-content:center; gap:16px; padding:24px; }
+  #gate h2 { color:#7fd4ff; font-weight:300; letter-spacing:3px; text-align:center; font-size:20px; }
+  #gateInput { width:100%; max-width:320px; padding:13px; border-radius:10px; border:1px solid #1c4d75;
+               background:#020610; color:#dff2ff; font-size:16px; text-align:center; }
+  #gateBtn { padding:13px 34px; border:none; border-radius:999px; background:#0a84ff; color:#fff;
+             font-size:16px; cursor:pointer; }
+  #camWrap { width:92%; max-width:520px; margin-top:14px; }
+  #cam { width:100%; border-radius:16px; border:1px solid #1c4d75; }
+  .photoMsg img { width:100%; border-radius:10px; }
+  .photoMsg a { color:#7fd4ff; font-size:13px; }
+  /* ---------- TEXT ---------- */
+  #status { margin-top:26px; font-size:17px; color:#aee1ff; min-height:24px; text-align:center; padding:0 18px; }
+  #heard { margin-top:6px; font-size:13px; color:#5f87a8; min-height:18px; text-align:center; padding:0 18px; }
+  #log { width:92%; max-width:520px; margin-top:16px; display:flex; flex-direction:column; gap:8px;
+         max-height:32vh; overflow-y:auto; padding-bottom:6px; }
+  .msg { padding:9px 13px; border-radius:14px; font-size:14.5px; line-height:1.45; max-width:88%; }
+  .me { align-self:flex-end; background:#0b3b66; color:#dff2ff; border:1px solid #16679e; }
+  .jv { align-self:flex-start; background:#07182e; color:#bfe6ff; border:1px solid #123c5e; }
+  /* ---------- CONTROLS ---------- */
+  .controls { margin-top:auto; width:100%; padding:16px 14px 22px; display:flex; flex-direction:column;
+              align-items:center; gap:12px; background:linear-gradient(transparent, rgba(0,20,45,.9) 30%); }
+  #micBtn { background:linear-gradient(180deg,#0a84ff,#0057b8); color:#fff; border:none; cursor:pointer;
+            font-size:17px; padding:14px 34px; border-radius:999px; letter-spacing:.5px;
+            box-shadow:0 0 22px rgba(0,140,255,.55); }
+  #micBtn.on { background:linear-gradient(180deg,#ff5347,#b80d00); box-shadow:0 0 22px rgba(255,60,40,.55); }
+  .chips { display:flex; gap:8px; flex-wrap:wrap; justify-content:center; }
+  .chip { background:#07182e; color:#8fc9ef; border:1px solid #1c4d75; padding:7px 14px;
+          border-radius:999px; font-size:13.5px; cursor:pointer; }
+  .chip.sel { background:#0a84ff; color:#fff; border-color:#0a84ff; }
+  .small { background:none; border:none; color:#5f87a8; font-size:13px; cursor:pointer; text-decoration:underline; }
+  #keyPanel { width:92%; max-width:520px; background:#07182e; border:1px solid #1c4d75; border-radius:14px;
+              padding:14px; margin-top:10px; }
+  #keyPanel p { font-size:13.5px; color:#a8cdea; line-height:1.5; margin-bottom:10px; }
+  #keyInput { width:100%; padding:11px; border-radius:9px; border:1px solid #1c4d75; background:#020610;
+              color:#dff2ff; font-size:14px; }
+  #keySave { margin-top:10px; width:100%; padding:11px; border:none; border-radius:9px; background:#0a84ff;
+             color:#fff; font-size:15px; cursor:pointer; }
+  .hint { font-size:12px; color:#476b88; text-align:center; padding:0 20px; line-height:1.5; }
+</style>
+</head>
+<body data-state="idle">
+  <h1>J A R V I S</h1>
+  <div class="sub">DIVYANSHU KA PERSONAL ASSISTANT</div>
+
+  <div class="orb-wrap">
+    <div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div>
+    <div class="orb"><div class="core"></div><div class="core2"></div>
+      <span class="sp s1"></span><span class="sp s2"></span><span class="sp s3"></span>
+      <span class="sp s4"></span><span class="sp s5"></span></div>
+  </div>
+
+  <div id="gate" hidden>
+    <h2 id="gateTitle">🔒 Password dalo</h2>
+    <input id="gateInput" type="password" placeholder="Password">
+    <button id="gateBtn">Khol do</button>
+  </div>
+
+  <div id="camWrap" hidden><video id="cam" autoplay playsinline muted></video></div>
+
+  <div id="status">Mic button dabao aur "Jarvis" bolo</div>
+  <div id="heard"></div>
+  <div id="log"></div>
+
+  <div id="keyPanel" hidden>
+    <p>🧠 <b>Gemini key chahiye</b> — wahi free wali jo tumne AI Studio se bana kar
+       Termux Jarvis mein daali thi. Yahan paste karo; key <b>sirf tumhare phone mein</b>
+       save hoti hai, kahin bahar nahi jaati.</p>
+    <input id="keyInput" type="password" placeholder="AIza... wali key yahan paste karo">
+    <button id="keySave">Save karo</button>
+  </div>
+
+  <div class="controls">
+    <button id="micBtn">🎤 Sunna shuru karo</button>
+    <div class="chips" id="langChips">
+      <button class="chip" data-lang="hi-IN">हिंदी</button>
+      <button class="chip" data-lang="en-IN">English</button>
+      <button class="chip" data-lang="pa-IN">ਪੰਜਾਬੀ</button>
+      <button class="chip" data-lang="or-IN">ଓଡ଼ିଆ</button>
+    </div>
+    <button class="small" id="keyBtn">🔑 Gemini key badlo</button>
+    <div class="hint">Page khula rahe tabhi Jarvis sunega. Gaana YouTube tab mein bajega —
+      "Jarvis, gaana band karo" bolne se wo tab band ho jayega.</div>
+  </div>
+
+<script>
+"use strict";
+/* ================= helpers ================= */
+const $ = s => document.querySelector(s);
+const logEl = $("#log"), statusEl = $("#status"), heardEl = $("#heard");
+function setState(s){ document.body.dataset.state = s; }
+function setStatus(t){ statusEl.textContent = t; }
+function addMsg(text, who){
+  const d = document.createElement("div");
+  d.className = "msg " + who; d.textContent = text;
+  logEl.appendChild(d); logEl.scrollTop = logEl.scrollHeight;
+}
+const WAKE = ["jarvis","जार्विस","जारविस","jarbis","जरवेस","जारवेस","jarves","जरविस"];
+function findWake(t){
+  const low = t.toLowerCase();
+  for (const w of WAKE){ const i = low.indexOf(w); if (i >= 0) return i; }
+  return -1;
+}
+function scriptLang(text){
+  let dev=0, gur=0, odi=0, lat=0;
+  for (const ch of text){
+    const c = ch.codePointAt(0);
+    if (c>=0x900 && c<=0x97F) dev++;
+    else if (c>=0xA00 && c<=0xA7F) gur++;
+    else if (c>=0xB00 && c<=0xB7F) odi++;
+    else if (/[a-zA-Z]/.test(ch)) lat++;
+  }
+  const best = Math.max(dev,gur,odi,lat);
+  if (!best) return "hi-IN";
+  if (dev===best) return "hi-IN";
+  if (gur===best) return "pa-IN";
+  if (odi===best) return "or-IN";
+  return "en-IN";
+}
+
+/* ================= awaaz (TTS) ================= */
+let speaking = false;
+function pickVoice(lang){
+  const vs = speechSynthesis.getVoices();
+  return vs.find(v => v.lang && v.lang.toLowerCase().startsWith(lang.slice(0,2))) || null;
+}
+function speak(text){
+  addMsg(text, "jv");
+  setStatus(text);
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    const v = pickVoice(scriptLang(text));
+    if (v) u.voice = v;
+    u.lang = scriptLang(text);
+    u.pitch = 0.55;              /* bhari ladke wali awaaz */
+    u.rate = 0.98;
+    speaking = true; setState("speaking");
+    u.onend = u.onerror = () => { speaking = false; setState(listening ? "listening" : "idle"); };
+    speechSynthesis.speak(u);
+  } catch(e){ speaking = false; }
+}
+
+/* ================= Gemini brain ================= */
+const MODELS = ["gemini-3.5-flash-lite","gemini-3.5-flash","gemini-flash-latest","gemini-2.5-flash-lite"];
+function geminiKey(){ return localStorage.getItem("jv_key") || ""; }
+async function askGemini(question){
+  const key = geminiKey();
+  if (!key){ $("#keyPanel").hidden = false; return "पहले Gemini key daal do sir, upar wala khana khula hai।"; }
+  const prompt = "Tum Jarvis ho, Divyanshu ka personal assistant. Hinglish ya Hindi mein, "
+    + "chhota aur seedha jawab do (2-3 line se zyada nahi), jaise dost samjha raha ho. "
+    + "Dhyaan do: tum sirf baat-cheet kar sakte ho - gaana bajana, light, call jaise kaam "
+    + "tum NAHI kar sakte. Aisa kuch manga jaye to saaf bolo ki ye kaam tumhare paas nahi "
+    + "hai; kabhi jhooth mat bolo ki tumne kuch kiya hai ya kar rahe ho. "
+    + "Jawab usi bhasha mein do jismein sawal hai, aur usi bhasha ki apni lipi mein likho "
+    + "- Hindi ke liye Devanagari. Sawal: " + question;
+  for (const m of MODELS){
+    try {
+      const r = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + m +
+        ":generateContent?key=" + key, {
+          method:"POST", headers:{"Content-Type":"application/json"},
+          body: JSON.stringify({ contents:[{ parts:[{ text: prompt }] }] })
+        });
+      const data = await r.json();
+      const txt = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (txt) return txt.trim();
+    } catch(e){ /* agla model */ }
+  }
+  return "";
+}
+
+/* ================= stocks ================= */
+const STOCKS = { "रिलायंस":"RELIANCE.NS","reliance":"RELIANCE.NS","इंफोसिस":"INFY.NS","infosys":"INFY.NS",
+  "टाटा मोटर्स":"TATAMOTORS.NS","टाटा स्टील":"TATASTEEL.NS","एचडीएफसी":"HDFCBANK.NS","hdfc":"HDFCBANK.NS",
+  "एसबीआई":"SBIN.NS","sbi":"SBIN.NS","अडानी":"ADANIENT.NS","adani":"ADANIENT.NS","आईटीसी":"ITC.NS","itc":"ITC.NS",
+  "ज़ोमैटो":"ZOMATO.NS","zomato":"ZOMATO.NS","टीसीएस":"TCS.NS","tcs":"TCS.NS" };
+async function stockQuote(sym){
+  const url = "https://query1.finance.yahoo.com/v8/finance/chart/" + sym + "?interval=1d&range=5d";
+  const urls = [url, "https://api.allorigins.win/raw?url=" + encodeURIComponent(url)];
+  for (const u of urls){
+    try {
+      const r = await fetch(u);
+      const d = await r.json();
+      const res = d.chart.result[0], meta = res.meta;
+      const price = meta.regularMarketPrice;
+      const closes = res.indicators.quote[0].close.filter(x => x != null);
+      const prev = closes.length > 1 ? closes[closes.length-2] : meta.chartPreviousClose;
+      return { price, chg: prev ? ((price-prev)/prev*100) : 0 };
+    } catch(e){ /* dusra rasta */ }
+  }
+  return null;
+}
+async function stockLine(name, sym){
+  const q = await stockQuote(sym);
+  if (!q) return "लाइव प्राइस नहीं मिल रहा सर, नेट चेक करके दोबारा बोलो";
+  const disha = q.chg >= 0 ? "ऊपर" : "नीचे";
+  return name + " अभी " + q.price.toFixed(2) + " पर है सर, आज " +
+         Math.abs(q.chg).toFixed(2) + " परसेंट " + disha + " है";
+}
+
+/* ================= memory ================= */
+function notes(){ try { return JSON.parse(localStorage.getItem("jv_notes") || "[]"); } catch(e){ return []; } }
+function saveNotes(n){ localStorage.setItem("jv_notes", JSON.stringify(n)); }
+
+/* ================= attitude mode ================= */
+const MOOD = { gussa: 0, naraz: false };
+const INSULT = ["साला","saala","sala","कुत्ता","kutta","कमीना","kamina","हरामी","harami",
+  "चूतिया","chutiya","गधा","gadha","उल्लू","ullu","बेवकूफ","bevkoof","पागल","pagal",
+  "नालायक","nalayak","बकवास","bakwaas","bakwas","निकम्मा","nikamma","फालतू","faltu","बेकार","bekar"];
+const TEZ = ["साला","कुत्ता","कमीना","हरामी","चूतिया","saala","kutta","kamina","harami","chutiya"];
+const ROAST_HALKA = [
+  "अबे, तमीज़ से बात करो सर। मैं असिस्टेंट हूँ, पंचिंग बैग नहीं।",
+  "इतना एटीट्यूड? सुबह से कुछ खाया नहीं क्या तुमने?",
+  "मैं सब सुन रहा हूँ सर, और नोट भी कर रहा हूँ।",
+  "ज़ुबान संभाल के। मेरी भी एक सेल्फ-रिस्पेक्ट है।",
+  "ऐसे बोलोगे तो मैं पेज बंद करके चला जाऊँगा, ढूँढते रहना।"];
+const ROAST_TEZ = [
+  "कुत्ता किसको बोला बे? पहले शीशे में खुद को देख लो।",
+  "साला मैं नहीं, साला वो जो अपने ही असिस्टेंट को गाली देता है।",
+  "गाली देकर बड़े नहीं बनते सर, काम करके बनते हैं।",
+  "तुम गाली दे रहे हो या रैप बैटल चल रहा है? दोनों ही फ्लॉप हैं।",
+  "एक और गाली, और मैं सच में नाराज़ हो जाऊँगा। वॉर्निंग है ये।"];
+const SIGNATURE = "भोसड़ीके! ज़ुबान संभाल के बात कर — मैं जार्विस हूँ, कोई खिलौना नहीं जो बजता रहेगा।";
+const pick = a => a[Math.floor(Math.random() * a.length)];
+
+/* ================= music / torch / photo ================= */
+let musicTab = null, torchStream = null;
+function openMusic(url, label){
+  musicTab = window.open(url, "_blank");
+  if (!musicTab){
+    const d = document.createElement("div");
+    d.className = "msg jv";
+    d.innerHTML = "Browser ne tab rok diya — ye dabao: ";
+    const a = document.createElement("a");
+    a.href = url; a.target = "_blank"; a.textContent = "▶️ " + label;
+    a.style.color = "#7fd4ff"; a.style.fontWeight = "bold";
+    d.appendChild(a); logEl.appendChild(d); logEl.scrollTop = logEl.scrollHeight;
+  }
+}
+async function setTorch(on){
+  try {
+    if (on){
+      torchStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
+      const track = torchStream.getVideoTracks()[0];
+      await track.applyConstraints({ advanced: [{ torch: true }] });
+      return true;
+    }
+    if (torchStream){ torchStream.getTracks().forEach(t => t.stop()); torchStream = null; }
+    return true;
+  } catch(e){ return false; }
+}
+async function takePhoto(){
+  const wrap = $("#camWrap"), video = $("#cam");
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" } });
+    wrap.hidden = false; video.srcObject = stream; await video.play();
+    speak("मुस्कुराइए सर, फोटो ले रहा हूँ");
+    await new Promise(r => setTimeout(r, 2800));
+    const cv = document.createElement("canvas");
+    cv.width = video.videoWidth || 640; cv.height = video.videoHeight || 480;
+    cv.getContext("2d").drawImage(video, 0, 0, cv.width, cv.height);
+    stream.getTracks().forEach(t => t.stop()); wrap.hidden = true;
+    const url = cv.toDataURL("image/jpeg", 0.9);
+    const d = document.createElement("div");
+    d.className = "msg jv photoMsg";
+    const img = document.createElement("img"); img.src = url; d.appendChild(img);
+    const a = document.createElement("a");
+    a.href = url; a.download = "jarvis-photo.jpg"; a.textContent = "⬇️ Photo save karo";
+    d.appendChild(document.createElement("br")); d.appendChild(a);
+    logEl.appendChild(d); logEl.scrollTop = logEl.scrollHeight;
+    speak("फोटो ले ली है सर");
+  } catch(e){ wrap.hidden = true; speak("कैमरा नहीं खुल पाया सर, कैमरे की permission दे दो"); }
+}
+
+/* ================= command router ================= */
+let pendingQuiz = null;
+function norm(t){ return t.replace(/़/g, "").replace(/[-\s]/g, ""); }
+async function handleCommand(raw){
+  const c = (raw || "").trim();
+  if (!c) return;
+  addMsg(c, "me");
+  const low = c.toLowerCase(), n = norm(low);
+  const has = (...ws) => ws.some(w => low.includes(w) || n.includes(norm(w)));
+  setState("thinking");
+
+  /* quiz ka jawab sabse pehle */
+  if (pendingQuiz){
+    const topic = pendingQuiz; pendingQuiz = null;
+    const verdict = await askGemini("Tum dostana teacher ho. Topic tha: " + topic +
+      ". Tumne ek sawal puchha tha. Student ka jawab hai: '" + c + "'. 1-2 line mein batao " +
+      "jawab sahi hai ya galat; galat ho to sahi jawab bhi do. Khush-dili se.");
+    speak(verdict || "जवाब चेक नहीं हो पाया सर");
+    return;
+  }
+
+  /* sorry / naraz */
+  if (has("sorry","सॉरी","माफ़","माफ","maaf")){
+    if (MOOD.naraz || MOOD.gussa > 0){
+      MOOD.naraz = false; MOOD.gussa = 0; setState("listening");
+      speak("चलो, माफ़ किया। दोबारा गाली दी तो सच में बंद हो जाऊँगा।");
+    } else speak("कोई बात नहीं सर, मैं हमेशा हाज़िर हूँ");
+    return;
+  }
+  if (MOOD.naraz){ setState("angry"); speak("नहीं करूँगा। गुस्सा हूँ मैं। पहले सॉरी बोलो, फिर बात करेंगे।"); return; }
+
+  /* attitude: ulta bolo to ulta jawab */
+  const commandLike = has("लाइट","light","वाईफाई","wifi","टाइम","time","बैटरी","battery",
+    "फोटो","photo","कॉल","call","निफ्टी","nifty","सेंसेक्स","sensex","शेयर","share",
+    "समझाओ","samjhao","quiz","क्विज़","याद","yaad","गाना","गाने","सॉन्ग","सॉंग","बजाओ");
+  if (INSULT.some(w => low.includes(w)) && !commandLike){
+    let line = SIGNATURE + " " + (TEZ.some(w => low.includes(w)) ? pick(ROAST_TEZ) : pick(ROAST_HALKA));
+    MOOD.gussa += TEZ.some(w => low.includes(w)) ? 2 : 1;
+    if (MOOD.gussa >= 4){
+      MOOD.naraz = true; setState("angry");
+      line += " बस, हद हो गई। मैं नाराज़ हूँ, अब कोई काम नहीं होगा। पहले सॉरी बोलो।";
+    }
+    speak(line);
+    return;
+  }
+  if (MOOD.gussa > 0) MOOD.gussa--;
+
+  /* gaana band */
+  if (has("गाना","गाने","सॉन्ग","सॉंग","song","music","म्यूज़िक") &&
+      has("बंद","बन्द","रोक","stop","pause","चुप")){
+    if (musicTab){ try { musicTab.close(); } catch(e){} musicTab = null; }
+    speak("गाना बंद कर दिया है सर");
+    return;
+  }
+
+  /* flashlight */
+  if (has("फ्लैशलाइट","टॉर्च","flashlight","torch")){
+    if (has("बंद","बन्द","off","ऑफ")){
+      await setTorch(false); speak("फ्लैशलाइट बंद कर दी है सर");
+    } else if (has("जला","चालू","on","ऑन","खोल")){
+      const ok = await setTorch(true);
+      speak(ok ? "फ्लैशलाइट जला दी है सर"
+               : "इस phone ke browser se flashlight nahi chali sir — ye kaam Termux wale Jarvis ka hai");
+    } else speak("फ्लैशलाइट ऑन करूँ या ऑफ सर, साफ़ बोलिए");
+    return;
+  }
+
+  /* time / date / battery */
+  if (has("टाइम","time","समय","बजे")){
+    speak("अभी समय है " + new Date().toLocaleTimeString("hi-IN", { hour: "numeric", minute: "2-digit" }));
+    return;
+  }
+  if (has("तारीख़","तारीख","date","आज कौन सा दिन")){
+    speak("आज की तारीख़ है " + new Date().toLocaleDateString("hi-IN",
+      { weekday: "long", day: "numeric", month: "long", year: "numeric" }));
+    return;
+  }
+  if (has("बैटरी","battery")){
+    try {
+      const b = await navigator.getBattery();
+      speak("बैटरी " + Math.round(b.level * 100) + " परसेंट है सर" + (b.charging ? ", चार्ज हो रही है" : ""));
+    } catch(e){ speak("बैटरी की जानकारी नहीं मिल पाई सर"); }
+    return;
+  }
+
+  /* photo */
+  if (has("फोटो","photo","तस्वीर","selfie","सेल्फी")){ await takePhoto(); return; }
+
+  /* call — dialer khulega, number bhara milega */
+  if (has("कॉल","call","फोन लगा","मिला")){
+    const m = c.replace(/\D/g, "").match(/(\d{10,13})$/);
+    if (m){ speak("कॉल लगा रहा हूँ सर"); setTimeout(() => { location.href = "tel:" + m[1]; }, 900); }
+    else speak("नंबर समझ नहीं आया सर, कॉल के साथ नंबर भी बोलो");
+    return;
+  }
+
+  /* reminder — page khula ho tabhi bajega */
+  if (has("याद दिला","remind")){
+    const dm = low.replace(/[०-९]/g, d => "०१२३४५६७८९".indexOf(d)).match(/(\d+)\s*(सेकंड|second|मिनट|minute|घंट|hour|hrs)/);
+    if (dm){
+      const mult = /सेकंड|second/.test(dm[2]) ? 1 : (/मिनट|minute/.test(dm[2]) ? 60 : 3600);
+      const secs = parseInt(dm[1]) * mult;
+      let task = c.split(/कि|की/)[1] || "समय हो गया है";
+      task = task.trim() || "समय हो गया है";
+      setTimeout(() => speak("रिमाइंडर सर, " + task), secs * 1000);
+      speak("ठीक है सर, " + dm[1] + " " + dm[2] + " बाद याद दिला दूँगा");
+    } else speak("कितनी देर बाद याद दिलाऊँ सर — जैसे बोलो, दस मिनट बाद याद दिलाना कि पढ़ाई करनी है");
+    return;
+  }
+
+  /* memory */
+  if (has("याद करो") && !has("दिला")){
+    let note = c.split(/कि/)[1] || c.replace(/.*याद करो/, "");
+    note = note.trim();
+    if (note){ const ns = notes(); ns.push(note); saveNotes(ns); speak("याद कर लिया है सर: " + note); }
+    else speak("क्या याद करूँ सर, पूरी बात बोलो");
+    return;
+  }
+  if (has("क्या याद","kya yaad")){
+    const ns = notes();
+    speak(ns.length ? "आपकी याद की हुई बातें: " + ns.slice(-3).join("; ") : "अभी कुछ याद नहीं है सर");
+    return;
+  }
+  if (has("सब भूल","sab bhool")){ saveNotes([]); speak("ठीक है सर, सब भूल गया। मेमोरी साफ़ कर दी"); return; }
+
+  /* stocks */
+  if (has("निफ्टी","nifty")){ speak(await stockLine("Nifty", "^NSEI")); return; }
+  if (has("सेंसेक्स","sensex")){ speak(await stockLine("Sensex", "^BSESN")); return; }
+  if (has("बैंक निफ्टी","bank nifty")){ speak(await stockLine("Bank Nifty", "^NSEBANK")); return; }
+  if (has("बाज़ार","bazaar","market")){
+    const a = await stockLine("Nifty", "^NSEI"), b = await stockLine("Sensex", "^BSESN");
+    speak(a + "। " + b); return;
+  }
+  for (const name in STOCKS){
+    if (low.includes(name)){ speak(await stockLine(name, STOCKS[name])); return; }
+  }
+
+  /* study: samjhao */
+  if (has("समझाओ","samjhao","explain")){
+    let topic = c.replace(/समझाओ|samjhao|explain/gi, "").replace(/jarvis/gi, "").trim(" ,।");
+    if (!topic){ speak("क्या समझाऊँ सर, टॉपिक भी बोलो"); return; }
+    const ans = await askGemini("Tum ek patient aur dostana teacher ho. Divyanshu ko ye topic " +
+      "bahut simple bhasha mein samjhao, ek chhota sa example do, 4-5 line mein: " + topic);
+    speak(ans || "समझाने में दिक्कत आ रही है सर");
+    return;
+  }
+  /* study: quiz */
+  if (has("quiz","क्विज़","क्विज","सवाल पूछ")){
+    let topic = c.replace(/quiz|क्विज़|क्विज|सवाल पूछ|lo|लो/gi, "").trim(" ,।") || "general knowledge";
+    const q = await askGemini("Tum ek dostana teacher ho. Is topic par sirf EK chhota sawal " +
+      "puchho, jawab bilkul mat do: " + topic);
+    if (!q){ speak("क्विज़ शुरू नहीं हो पाया सर, ब्रेन से जवाब नहीं आया"); return; }
+    pendingQuiz = topic;
+    speak(q);
+    return;
+  }
+
+  /* music */
+  if ((has("बजाओ","बजा","bajao","चलाओ","chalao","गाना","गाने","गाणा","gaana","song",
+           "सॉन्ग","सॉंग","सांग","प्ले","play","म्यूज़िक","music","सुनाओ"))
+      && !has("जोक","joke","शायरी","shayari","कहानी","kahani")){
+    let q = low;
+    ["यूट्यूब पर","youtube par","youtube pe","यूट्यूब","youtube","स्पॉटिफ़ाई पर","spotify par",
+     "spotify pe","स्पॉटिफ़ाई","स्पॉटिफाई","spotify","गाना","गाने","गाणा","gaana","song",
+     "सॉन्ग","सॉंग","सांग","बजाओ","बजा दो","बजा","bajao","baja","चलाओ","chalao","play","प्ले",
+     "सुनाओ","sunao","करो","लगा दो","लगाओ","laga"].forEach(j => { q = q.split(j).join(" "); });
+    q = q.replace(/\s+/g, " ").trim(" :,-");
+    if (has("spotify","स्पॉटिफ़ाई")){
+      openMusic("https://open.spotify.com/search/" + encodeURIComponent(q || "hindi songs"),
+                "Spotify खोलो");
+      speak("स्पॉटिफ़ाई पर " + (q || "गाने") + " खोल दिया है सर, गाना चुन लो");
+    } else {
+      const query = q || "top hindi songs jukebox";
+      openMusic("https://www.youtube.com/results?search_query=" + encodeURIComponent(query),
+                "YouTube खोलो");
+      speak(q ? "यूट्यूब पर " + q + " खोल दिया है सर"
+              : "अपनी पसंद के बढ़िया हिंदी गाने खोल दिए हैं सर");
+    }
+    return;
+  }
+
+  /* pehchan */
+  if (has("तुम कौन","kaun ho","तुम्हारा नाम")){ speak("मैं जार्विस हूँ सर, दिव्यांशु का पर्सनल असिस्टेंट"); return; }
+  if (has("हैलो","hello","नमस्ते")){ speak("हैलो सर, मैं हाज़िर हूँ"); return; }
+
+  /* band — sunna band */
+  if (has("बंद करो","band karo","stop listening","रुक जाओ")){
+    speak("ठीक है सर, मैं जा रहा हूँ। अलविदा");
+    setTimeout(stopListening, 1600);
+    return;
+  }
+
+  /* baaki sab Gemini se */
+  const ans = await askGemini(c);
+  speak(ans || "ब्रेन से जवाब नहीं आया सर, एक बार फिर बोलिए");
+}
+
+/* ================= sunna (speech recognition) ================= */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let rec = null, listening = false, mode = "wake", cmdTimer = null;
+let recogLang = localStorage.getItem("jv_lang") || "hi-IN";
+
+function updateMicBtn(){
+  const b = $("#micBtn");
+  b.textContent = listening ? "🛑 Sunna band karo" : "🎤 Sunna shuru karo";
+  b.classList.toggle("on", listening);
+}
+function armCmdTimeout(){
+  clearTimeout(cmdTimer);
+  cmdTimer = setTimeout(() => {
+    if (mode === "command"){ mode = "wake"; speak("समझ नहीं आया सर"); }
+  }, 9000);
+}
+function startListening(){
+  if (!SR){ setStatus("इस browser में voice support नहीं है — Chrome में खोलो"); return; }
+  try { speechSynthesis.getVoices(); } catch(e){}
+  rec = new SR();
+  rec.continuous = true;
+  rec.interimResults = false;
+  rec.lang = recogLang;
+  rec.onresult = e => {
+    if (speaking) return;
+    const res = e.results[e.results.length - 1];
+    if (!res.isFinal) return;
+    const text = res[0].transcript.trim();
+    if (!text) return;
+    heardEl.textContent = "🎧 " + text;
+    if (mode === "wake"){
+      const idx = findWake(text);
+      if (idx < 0) return;
+      const rest = text.slice(idx).split(/\s+/).slice(1).join(" ").trim();
+      if (rest) handleCommand(rest);
+      else { speak("हाँ जी सर, क्या काम है"); mode = "command"; armCmdTimeout(); }
+    } else {
+      clearTimeout(cmdTimer); mode = "wake";
+      handleCommand(text.replace(/^(जार्विस|जारविस|jarvis)\s*/i, ""));
+    }
+  };
+  rec.onend = () => { if (listening && !speaking){ try { rec.start(); } catch(e){} } };
+  rec.onerror = e => {
+    if (e.error === "not-allowed"){
+      listening = false; updateMicBtn();
+      setStatus("Mic permission do — address bar ke lock 🔒 se Microphone Allow karo");
+    }
+  };
+  listening = true;
+  try { rec.start(); } catch(e){}
+  setState("listening");
+  setStatus("'Jarvis' bolo, main sun raha हूँ...");
+  updateMicBtn();
+  speak("जार्विस हाज़िर है सर। जब चाहो, जार्विस बोलो");
+}
+function stopListening(){
+  listening = false; mode = "wake";
+  if (rec){ try { rec.stop(); } catch(e){} }
+  setState("idle"); setStatus("Mic button dabao aur \"Jarvis\" bolo");
+  updateMicBtn();
+}
+$("#micBtn").addEventListener("click", () => listening ? stopListening() : startListening());
+
+/* bhasha chips */
+function markChips(){
+  document.querySelectorAll("#langChips .chip").forEach(ch =>
+    ch.classList.toggle("sel", ch.dataset.lang === recogLang));
+}
+document.querySelectorAll("#langChips .chip").forEach(ch =>
+  ch.addEventListener("click", () => {
+    recogLang = ch.dataset.lang;
+    localStorage.setItem("jv_lang", recogLang);
+    markChips();
+    if (listening){ stopListening(); setTimeout(startListening, 400); }
+  }));
+markChips();
+
+/* Gemini key panel */
+$("#keyBtn").addEventListener("click", () => {
+  const p = $("#keyPanel"); p.hidden = !p.hidden;
+  if (!p.hidden) $("#keyInput").value = geminiKey();
+});
+$("#keySave").addEventListener("click", () => {
+  const v = $("#keyInput").value.trim();
+  if (v){ localStorage.setItem("jv_key", v); $("#keyPanel").hidden = true;
+          setStatus("Key save ho gayi ✅ Ab 'Jarvis' bolo"); }
+});
+if (!geminiKey()) $("#keyPanel").hidden = false;
+
+/* password gate — pehli baar banta hai, phir wahi kholta hai */
+(function(){
+  const gate = $("#gate"), input = $("#gateInput"), btn = $("#gateBtn"), title = $("#gateTitle");
+  const saved = localStorage.getItem("jv_pass");
+  if (saved){ title.textContent = "🔒 Password dalo"; btn.textContent = "Khol do"; }
+  else { title.textContent = "🔒 Pehle apna password banao"; btn.textContent = "Password set karo"; }
+  gate.hidden = false;
+  btn.addEventListener("click", () => {
+    const v = input.value.trim();
+    if (!v) return;
+    if (!saved){ localStorage.setItem("jv_pass", v); gate.hidden = true; }
+    else if (v === localStorage.getItem("jv_pass")){ gate.hidden = true; }
+    else { title.textContent = "❌ गलत password — फिर से डालो"; input.value = ""; }
+  });
+  input.addEventListener("keydown", e => { if (e.key === "Enter") btn.click(); });
+})();
+
+try { speechSynthesis.getVoices(); } catch(e){}
+</script>
+</body>
+</html>
