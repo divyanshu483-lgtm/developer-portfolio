@@ -615,6 +615,11 @@ if (!geminiKey()) $("#keyPanel").hidden = false;
 /* password gate — pehli baar banta hai, phir wahi kholta hai */
 (function(){
   const gate = $("#gate"), input = $("#gateInput"), btn = $("#gateBtn"), title = $("#gateTitle");
+  /* 2026-12-08: Divyanshu ki maang par ek baar password reset */
+  if (localStorage.getItem("jv_reset") !== "2026-12-08"){
+    localStorage.removeItem("jv_pass");
+    localStorage.setItem("jv_reset", "2026-12-08");
+  }
   const saved = localStorage.getItem("jv_pass");
   if (saved){ title.textContent = "🔒 Password dalo"; btn.textContent = "Khol do"; }
   else { title.textContent = "🔒 Pehle apna password banao"; btn.textContent = "Password set karo"; }
