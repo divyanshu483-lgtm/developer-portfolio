@@ -188,9 +188,15 @@ button:active,.cta:active{transform:scale(.94)}
 
 /* design CSS frontend/style.css se aata hai */
 
+.wa-btn{display:block;background:#25d366;color:#06351a;font-weight:1000;font-size:19px;text-align:center;padding:17px 18px;border-radius:99px;text-decoration:none;margin:14px 0 8px;box-shadow:0 10px 24px #25d36666;border:3px solid #128c4a;animation:waPulse 1.6s infinite}
+@keyframes waPulse{50%{transform:scale(1.035);box-shadow:0 12px 30px #25d36699}}
+.wa-note{font-size:14px;font-weight:700;color:#128c4a}
+.outrange{background:#fff3cd;border:2px solid #ffc21c;border-radius:14px;padding:14px;margin:12px 0;text-align:left}
+.outrange a{display:inline-block;margin:6px 6px 0 0;padding:11px 16px;border-radius:99px;font-weight:900;text-decoration:none}
+.outrange .wa{background:#25d366;color:#06351a}.outrange .call{background:#241432;color:#fff}
 .qtyrow button{width:34px;height:34px;border-radius:50%;border:none;background:var(--orange);color:#fff;font-size:18px;font-weight:800;cursor:pointer}
 </style></head><body>
-<div class="demo-note">📱 Ye mobile demo hai — order isi phone/browser mein save hota hai. Asli order system laptop/backend ya domain hosting par chalega.</div>
+<div class="demo-note">📱 Order WhatsApp par dukaan ko seedha jayega — order place karke green WhatsApp button dabao, phir Send karo.</div>
 <header class="hero">
 <nav class="topnav"><div class="logo">G Y <span>CHAAP</span> CORNER</div>
 <div class="navlinks"><a href="#menu">Menu</a><a href="#gameSec">Game</a><a href="gy-chaap-admin.html">Owner</a><a class="hot" href="tel:9716173555">📞 Order Karo</a></div></nav>
@@ -231,9 +237,13 @@ button:active,.cta:active{transform:scale(.94)}
 <textarea id="custAddress" placeholder="Poora address (ghar no, gali, landmark) *"></textarea>
 <button id="locBtn" class="btn ghost">📍 Meri Live Location Check Karo</button><p id="locMsg" class="locmsg"></p>
 <label style="display:block;margin:8px 0;font-size:14px"><input type="checkbox" id="demoSkip"> 🧪 Demo test ke liye location skip karo (sirf test)</label>
-<button id="placeBtn" class="btn big">✅ Order Place Karo</button></div></div>
+<button id="placeBtn" class="btn big">✅ Order Place Karo</button>
+<div id="outRange" class="outrange hidden"><b>⚠️ Tum delivery range (4.5 km) ke bahar ho.</b><br>Delivery yahan nahi ho payegi, par dukaan se baat kar sakte ho — shayad pickup ya koi aur tareeka ho jaye:<br>
+<a class="wa" id="outWa" href="#" target="_blank" rel="noopener">💬 WhatsApp par baat karo</a><a class="call" href="tel:9716173555">📞 Call 9716173555</a></div></div></div>
 <div id="trackModal" class="modal hidden"><div class="sheet center"><button class="close" data-close>✕</button>
 <h2>🎉 Order Place Ho Gaya!</h2><p id="trackInfo"></p><div class="timer" id="timer">20:00</div>
+<a id="waOrderBtn" class="wa-btn" href="#" target="_blank" rel="noopener">💬 WhatsApp par Order Bhejo</a>
+<p class="wa-note">👆 Ye button dabao, WhatsApp khulega — wahan <b>Send</b> dabate hi order dukaan wale ke phone par pahunch jayega.</p>
 <p id="trackStatus">Khana ban raha hai…</p><div class="bar"><div id="barFill"></div></div>
 <p>Tab tak game khelo 👇</p><button class="btn" id="goGame">🎮 Game Khelo</button></div></div>
 <footer><p><b>G Y CHAAP CORNER</b></p><p id="footAddr"></p><p id="footPhones"></p>
@@ -1636,12 +1646,23 @@ $('search').addEventListener('input',e=>render(e.target.value));
 $('cartBtn').onclick=()=>{$('cartModal').classList.remove('hidden');refreshCart()};
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('.modal').classList.add('hidden'));
 function haversine(a,b,c,d){const R=6371,r=x=>x*Math.PI/180;const h=Math.sin(r(c-a)/2)**2+Math.cos(r(a))*Math.cos(r(c))*Math.sin(r(d-b)/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
+function waMsg(o,out){
+  const lines=[out?'🙏 Namaste G Y Chaap Corner! Main delivery range ke bahar hoon, kya order ho sakta hai?':'🛵 *NAYA ORDER — G Y CHAAP CORNER*',
+  'Order ID: '+o.id,'Naam: '+o.name,'Phone: '+o.phone,'Address: '+o.address];
+  if(o.lat&&o.lng)lines.push('📍 Location: https://maps.google.com/?q='+o.lat+','+o.lng);
+  if(o.distanceKm!=null)lines.push('Dukaan se doori: '+o.distanceKm+' km'+(out?' (4.5 km range ke BAHAR)':''));
+  lines.push('','*Items:*');
+  o.items.forEach(i=>lines.push('• '+i.name+' ('+(i.size==='half'?'Half':'Full')+') × '+i.qty+' = ₹'+(i.qty*i.price)));
+  lines.push('','*Total: ₹'+o.total+'* (delivery free)','Order time: '+new Date(o.time).toLocaleString('en-IN'));
+  return lines.join('\n');
+}
+function waLink(o,out){return 'https://wa.me/91'+shop.phones[0]+'?text='+encodeURIComponent(waMsg(o,out))}
 $('locBtn').onclick=()=>{
   $('locMsg').textContent='📍 Location dhoondh rahe hain…';
   navigator.geolocation.getCurrentPosition(p=>{
     custLoc={lat:p.coords.latitude,lng:p.coords.longitude};
     const dist=haversine(shop.lat,shop.lng,custLoc.lat,custLoc.lng);custLoc.distanceKm=+dist.toFixed(2);
-    $('locMsg').innerHTML=dist<=shop.deliveryRadiusKm?`✅ Tum dukaan se <b>${dist.toFixed(1)} km</b> door ho — delivery ho jayegi!`:`❌ Tum dukaan se <b>${dist.toFixed(1)} km</b> door ho. Delivery sirf ${shop.deliveryRadiusKm} km ke andar hai. Phone par order karo: ${shop.phones[0]}`;
+    $('locMsg').innerHTML=dist<=shop.deliveryRadiusKm?`✅ Tum dukaan se <b>${dist.toFixed(1)} km</b> door ho — delivery ho jayegi!`:`❌ Tum dukaan se <b>${dist.toFixed(1)} km</b> door ho. Delivery sirf ${shop.deliveryRadiusKm} km ke andar hai — neeche WhatsApp/Call ka option hai.`;$('outRange').classList.toggle('hidden',dist<=shop.deliveryRadiusKm);
   },()=>{$('locMsg').textContent='❌ Location nahi mili. Browser mein location permission ON karo.'},{timeout:10000});
 };
 $('demoSkip').onchange=e=>{demoSkip=e.target.checked;if(demoSkip)$('locMsg').textContent='🧪 Demo mode: location check skip — ye sirf test ke liye hai.'};
@@ -1651,11 +1672,16 @@ $('placeBtn').onclick=()=>{
   if(!name||phone.length<10||!addr)return alert('Naam, sahi mobile number aur address bharo');
   if(!demoSkip){
     if(!custLoc)return alert('Pehle 📍 Live Location Check dabao');
-    if(custLoc.distanceKm>shop.deliveryRadiusKm)return alert('Sorry, delivery sirf 4.5 km ke andar hai. Tum '+custLoc.distanceKm+' km door ho.');
+    if(custLoc.distanceKm>shop.deliveryRadiusKm){
+      const tmp={id:'GY'+Date.now().toString().slice(-6),time:new Date().toISOString(),name,phone,address:addr,items:list,total:list.reduce((a,i)=>a+i.qty*i.price,0),distanceKm:custLoc.distanceKm,lat:custLoc.lat,lng:custLoc.lng};
+      $('outWa').href=waLink(tmp,true);$('outRange').classList.remove('hidden');
+      $('outRange').scrollIntoView({behavior:'smooth',block:'center'});
+      return alert('Sorry, tum delivery range (4.5 km) ke bahar ho — '+custLoc.distanceKm+' km door. Neeche WhatsApp/Call se dukaan se baat kar sakte ho.');
+    }
   }
   const order={id:'GY'+Date.now().toString().slice(-6),time:new Date().toISOString(),name,phone,address:addr,
     items:list,total:list.reduce((a,i)=>a+i.qty*i.price,0),status:'placed',
-    distanceKm:custLoc?custLoc.distanceKm:null,demo:demoSkip};
+    distanceKm:custLoc?custLoc.distanceKm:null,lat:custLoc?custLoc.lat:null,lng:custLoc?custLoc.lng:null,demo:demoSkip};
   const orders=JSON.parse(localStorage.getItem('gy_orders')||'[]');orders.push(order);
   localStorage.setItem('gy_orders',JSON.stringify(orders));localStorage.setItem('gy_last_order',order.id);
   cart={};refreshCart();$('cartModal').classList.add('hidden');showTrack(order);
@@ -1663,7 +1689,7 @@ $('placeBtn').onclick=()=>{
 let timerInt=null;
 function showTrack(order){
   $('trackModal').classList.remove('hidden');
-  $('trackInfo').innerHTML=`Order <b>${order.id}</b> • ₹${order.total} • ${order.name}`;
+  $('trackInfo').innerHTML=`Order <b>${order.id}</b> • ₹${order.total} • ${order.name}`;$('waOrderBtn').href=waLink(order,false);
   const end=new Date(order.time).getTime()+shop.deliveryMinutes*60000;
   clearInterval(timerInt);
   const tick=()=>{
