@@ -195,11 +195,27 @@ button:active,.cta:active{transform:scale(.94)}
 .outrange a{display:inline-block;margin:6px 6px 0 0;padding:11px 16px;border-radius:99px;font-weight:900;text-decoration:none}
 .outrange .wa{background:#25d366;color:#06351a}.outrange .call{background:#241432;color:#fff}
 .qtyrow button{width:34px;height:34px;border-radius:50%;border:none;background:var(--orange);color:#fff;font-size:18px;font-weight:800;cursor:pointer}
+/* Mera Order + Cancel */
+.myorderbtn{position:fixed;left:14px;bottom:18px;z-index:60;background:#241432;color:#fff;border:3px solid #ffc21c;border-radius:99px;padding:13px 18px;font-weight:1000;box-shadow:0 12px 26px #0007;cursor:pointer}
+.ordercard{position:relative;background:#fff;border:3px solid #241432;border-radius:20px;padding:16px;margin:14px 0;text-align:left;box-shadow:6px 6px 0 #24143222;overflow:hidden}
+.ordercard.cancelled{background:#fff1f2;border-color:#e11d48;opacity:.92}
+.ordercard .stamp{position:absolute;right:12px;top:38px;transform:rotate(-12deg);border:3px solid #e11d48;color:#e11d48;font-weight:1000;padding:3px 10px;border-radius:8px;letter-spacing:1px;background:#fff9}
+.statuspill{display:inline-block;padding:5px 12px;border-radius:99px;font-weight:900;font-size:13px;background:#ede9fe;color:#5b21b6}
+.statuspill.delivered{background:#dcfce7;color:#166534}.statuspill.cancelled{background:#ffe4e6;color:#be123c}.statuspill.onway{background:#dbeafe;color:#1d4ed8}.statuspill.preparing{background:#fef3c7;color:#92400e}
+.orderitems{margin:10px 0;border-top:1px dashed #ccc;border-bottom:1px dashed #ccc;padding:8px 0}
+.orderitems div{display:flex;justify-content:space-between;gap:10px;padding:4px 0}
+.cancelbtn{display:block;width:100%;background:#fff;color:#be123c;border:3px solid #e11d48;border-radius:99px;padding:13px;font-weight:1000;font-size:16px;cursor:pointer;margin-top:12px}
+.cancelbtn:active{background:#ffe4e6}
+.wa-cancel{display:block;background:#25d366;color:#06351a;font-weight:1000;text-align:center;padding:14px;border-radius:99px;text-decoration:none;margin-top:12px;border:3px solid #128c4a}
+.ordertimer{font-weight:1000;color:#7c2d12;background:#ffedd5;border-radius:99px;padding:5px 12px;display:inline-block}
+.trackactions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.trackactions button{border-radius:99px;padding:13px 8px;font-weight:1000;cursor:pointer}
+.vieworderbtn{background:#241432;color:#fff;border:3px solid #241432}
 </style></head><body>
 <div class="demo-note">📱 Order WhatsApp par dukaan ko seedha jayega — order place karke green WhatsApp button dabao, phir Send karo.</div>
 <header class="hero">
 <nav class="topnav"><div class="logo">G Y <span>CHAAP</span> CORNER</div>
-<div class="navlinks"><a href="#menu">Menu</a><a href="#gameSec">Game</a><a href="gy-chaap-admin.html">Owner</a><a class="hot" href="tel:9716173555">📞 Order Karo</a></div></nav>
+<div class="navlinks"><a href="#menu">Menu</a><a href="#" onclick="openMyOrders();return false">🧾 Mera Order</a><a href="#gameSec">Game</a><a href="gy-chaap-admin.html">Owner</a><a class="hot" href="tel:9716173555">📞 Order Karo</a></div></nav>
 <div class="ring"></div>
 <div class="hero-type"><span class="l1">G Y CHAAP</span><span class="l2">CORNER</span></div>
 <img class="hero-plate" src="https://static.vecteezy.com/system/resources/previews/013/754/813/large_2x/tandoori-momo-veg-or-non-veg-in-red-and-cream-sauce-served-with-sauce-nepal-and-tibet-recipe-free-photo.jpg" alt="Tandoori Momos plate">
@@ -229,7 +245,11 @@ button:active,.cta:active{transform:scale(.94)}
 <p>Ladke ko left-right ghumao aur girti chaap-momos catch karo. Touch, mouse ya arrow keys.</p>
 <canvas id="game" width="360" height="420" style="max-width:100%;background:linear-gradient(#2a0a45,#6d28a8);border-radius:16px"></canvas>
 <div class="gamebar"><span id="score">Score: 0</span> <button id="startGame" class="btn">▶ Game Shuru Karo</button></div></section>
+<button id="myOrderBtn" class="myorderbtn" onclick="openMyOrders()">🧾 Mera Order</button>
 <button id="cartBtn" class="cartbtn hidden">🛒 Cart <span id="cartCount">0</span> • ₹<span id="cartTotal">0</span></button>
+<div id="myOrdersModal" class="modal hidden"><div class="sheet"><button class="close" data-close>✕</button>
+<h2>🧾 Mera Order</h2><p style="font-weight:700">Tumhare orders isi phone mein save hain. Order na chahiye to yahin se cancel kar sakte ho.</p>
+<div id="myOrdersList"></div></div></div>
 <div id="cartModal" class="modal hidden"><div class="sheet"><button class="close" data-close>✕</button>
 <h2>🛒 Tumhara Order</h2><div id="cartItems"></div>
 <div class="totalrow">Total: <b>₹<span id="sheetTotal">0</span></b> <small>(delivery free)</small></div>
@@ -241,9 +261,11 @@ button:active,.cta:active{transform:scale(.94)}
 <div id="outRange" class="outrange hidden"><b>⚠️ Tum delivery range (4.5 km) ke bahar ho.</b><br>Delivery yahan nahi ho payegi, par dukaan se baat kar sakte ho — shayad pickup ya koi aur tareeka ho jaye:<br>
 <a class="wa" id="outWa" href="#" target="_blank" rel="noopener">💬 WhatsApp par baat karo</a><a class="call" href="tel:9716173555">📞 Call 9716173555</a></div></div></div>
 <div id="trackModal" class="modal hidden"><div class="sheet center"><button class="close" data-close>✕</button>
-<h2>🎉 Order Place Ho Gaya!</h2><p id="trackInfo"></p><div class="timer" id="timer">20:00</div>
+<h2 id="trackTitle">🎉 Order Place Ho Gaya!</h2><p id="trackInfo"></p><div class="timer" id="timer">20:00</div>
 <a id="waOrderBtn" class="wa-btn" href="#" target="_blank" rel="noopener">💬 WhatsApp par Order Bhejo</a>
 <p class="wa-note">👆 Ye button dabao, WhatsApp khulega — wahan <b>Send</b> dabate hi order dukaan wale ke phone par pahunch jayega.</p>
+<div class="trackactions"><button id="viewOrderBtn" class="vieworderbtn">🧾 Order Dekho</button>
+<button id="trackCancelBtn" class="cancelbtn" style="margin-top:0">❌ Cancel Karo</button></div>
 <p id="trackStatus">Khana ban raha hai…</p><div class="bar"><div id="barFill"></div></div>
 <p>Tab tak game khelo 👇</p><button class="btn" id="goGame">🎮 Game Khelo</button></div></div>
 <footer><p><b>G Y CHAAP CORNER</b></p><p id="footAddr"></p><p id="footPhones"></p>
@@ -1657,6 +1679,43 @@ function waMsg(o,out){
   return lines.join('\n');
 }
 function waLink(o,out){return 'https://wa.me/91'+shop.phones[0]+'?text='+encodeURIComponent(waMsg(o,out))}
+function getOrders(){try{return JSON.parse(localStorage.getItem('gy_orders')||'[]')}catch(e){return[]}}
+function saveOrders(os){localStorage.setItem('gy_orders',JSON.stringify(os))}
+function statusLabel(st){return {placed:'✅ Placed — order mil gaya',preparing:'👨‍🍳 Preparing — khana ban raha hai',onway:'🛵 On the way — nikal gaya',delivered:'✅ Delivered',cancelled:'❌ Cancelled'}[st]||st}
+function waCancelLink(o){const msg=['❌ *ORDER CANCEL — G Y CHAAP CORNER*','Order ID: '+o.id,'Naam: '+o.name,'Phone: '+o.phone,'Total tha: ₹'+o.total,'','Kripya ye order cancel kar dein. Dhanyavaad 🙏'].join('\n');return 'https://wa.me/91'+shop.phones[0]+'?text='+encodeURIComponent(msg)}
+function cancelOrder(id){
+  const os=getOrders();const o=os.find(x=>x.id===id);if(!o)return;
+  if(o.status==='delivered'||o.status==='cancelled')return;
+  if(!confirm('Pakka order '+id+' cancel karna hai?\n\nTotal: ₹'+o.total+'\n\nAgar tumne WhatsApp par order bhej diya tha, to cancel ke baad dukaan ko WhatsApp par batana zaroori hai.'))return;
+  o.status='cancelled';o.cancelledAt=new Date().toISOString();saveOrders(os);
+  clearInterval(timerInt);
+  renderMyOrders();
+  // track modal khula ho to wahi update karo
+  if(!$('trackModal').classList.contains('hidden')&&currentTrackId===id)showTrack(o);
+  alert('❌ Order '+id+' cancel ho gaya.\n\nAgar WhatsApp par order bheja tha to neeche wale green button se dukaan ko cancel zaroor batao.');
+}
+function orderCardHTML(o){
+  const cancellable=o.status!=='delivered'&&o.status!=='cancelled';
+  const left=Math.max(0,new Date(o.time).getTime()+shop.deliveryMinutes*60000-Date.now());
+  const mm=String(Math.floor(left/60000)).padStart(2,'0'),ss=String(Math.floor(left%60000/1000)).padStart(2,'0');
+  return `<div class="ordercard ${o.status==='cancelled'?'cancelled':''}">
+  ${o.status==='cancelled'?'<div class="stamp">CANCELLED</div>':''}
+  <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>🧾 ${o.id}</b><span class="statuspill ${o.status}">${statusLabel(o.status)}</span></div>
+  <p style="margin:8px 0">🕐 ${new Date(o.time).toLocaleString('en-IN')}<br>👤 ${o.name} • 📞 ${o.phone}<br>📍 ${o.address}${o.distanceKm!=null?' • '+o.distanceKm+' km':''}</p>
+  ${cancellable&&left>0?`<span class="ordertimer">⏱️ Lagbhag ${mm}:${ss} mein pahunchega</span>`:''}
+  <div class="orderitems">${o.items.map(i=>`<div><span>${i.name} (${i.size==='half'?'Half':'Full'}) × ${i.qty}</span><b>₹${i.qty*i.price}</b></div>`).join('')}</div>
+  <div style="display:flex;justify-content:space-between;font-size:18px"><span>Total</span><b>₹${o.total}</b></div>
+  ${cancellable?`<button class="cancelbtn" onclick="cancelOrder('${o.id}')">❌ Order Cancel Karo</button>
+  <p style="font-size:13px;font-weight:700;color:#9a3412">⚠️ Agar WhatsApp par order bhej diya tha, to cancel karne ke baad dukaan ko WhatsApp par batana zaroori hai — warna khana ban jayega.</p>`:''}
+  ${o.status==='cancelled'?`<a class="wa-cancel" href="${waCancelLink(o)}" target="_blank" rel="noopener">💬 WhatsApp par Cancel Batao</a>
+  <p class="wa-note">👆 Dukaan ko cancel batane ke liye ye button dabakar WhatsApp mein Send karo.</p>`:''}
+  </div>`;
+}
+function renderMyOrders(){
+  const os=[...getOrders()].reverse();
+  $('myOrdersList').innerHTML=os.length?os.map(orderCardHTML).join(''):'<p style="text-align:center;padding:24px">Abhi tak koi order nahi kiya 😅<br>Menu se kuch tasty add karo!</p>';
+}
+function openMyOrders(){renderMyOrders();$('myOrdersModal').classList.remove('hidden')}
 $('locBtn').onclick=()=>{
   $('locMsg').textContent='📍 Location dhoondh rahe hain…';
   navigator.geolocation.getCurrentPosition(p=>{
@@ -1686,10 +1745,17 @@ $('placeBtn').onclick=()=>{
   localStorage.setItem('gy_orders',JSON.stringify(orders));localStorage.setItem('gy_last_order',order.id);
   cart={};refreshCart();$('cartModal').classList.add('hidden');showTrack(order);
 };
-let timerInt=null;
+let timerInt=null,currentTrackId=null;
 function showTrack(order){
+  currentTrackId=order.id;
   $('trackModal').classList.remove('hidden');
-  $('trackInfo').innerHTML=`Order <b>${order.id}</b> • ₹${order.total} • ${order.name}`;$('waOrderBtn').href=waLink(order,false);
+  $('trackTitle').textContent=order.status==='cancelled'?'❌ Order Cancel Ho Gaya':'🎉 Order Place Ho Gaya!';
+  $('trackInfo').innerHTML=`Order <b>${order.id}</b> • ₹${order.total} • ${order.name}`;
+  $('waOrderBtn').href=order.status==='cancelled'?waCancelLink(order):waLink(order,false);
+  $('waOrderBtn').textContent=order.status==='cancelled'?'💬 WhatsApp par Cancel Batao':'💬 WhatsApp par Order Bhejo';
+  $('trackCancelBtn').classList.toggle('hidden',order.status==='delivered'||order.status==='cancelled');
+  $('trackCancelBtn').onclick=()=>cancelOrder(order.id);
+  $('viewOrderBtn').onclick=()=>{$('trackModal').classList.add('hidden');openMyOrders()};
   const end=new Date(order.time).getTime()+shop.deliveryMinutes*60000;
   clearInterval(timerInt);
   const tick=()=>{
@@ -1699,8 +1765,8 @@ function showTrack(order){
     const orders=JSON.parse(localStorage.getItem('gy_orders')||'[]');
     const cur=orders.find(o=>o.id===order.id);
     const st=cur?cur.status:'placed';
-    $('trackStatus').textContent=st==='delivered'?'✅ Delivered! Khaana pahunch gaya, enjoy karo 😋':st==='onway'?'🛵 Order nikal gaya hai, bas pahunchne wala hai!':st==='preparing'?'👨‍🍳 Khana ban raha hai…':'✅ Order mil gaya, khana banna shuru hoga…';
-    if(st==='delivered'){clearInterval(timerInt);$('timer').textContent='✅'}
+    $('trackStatus').textContent=st==='cancelled'?'❌ Ye order cancel ho gaya hai. WhatsApp par bheja tha to dukaan ko cancel zaroor batao.':st==='delivered'?'✅ Delivered! Khaana pahunch gaya, enjoy karo 😋':st==='onway'?'🛵 Order nikal gaya hai, bas pahunchne wala hai!':st==='preparing'?'👨‍🍳 Khana ban raha hai…':'✅ Order mil gaya, khana banna shuru hoga…';
+    if(st==='delivered'||st==='cancelled'){clearInterval(timerInt);$('timer').textContent=st==='delivered'?'✅':'❌';$('trackCancelBtn').classList.add('hidden')}
   };
   tick();timerInt=setInterval(tick,1000);
 }
