@@ -70,6 +70,79 @@ th{background:var(--purple);color:#fff}
 .pill{padding:3px 10px;border-radius:99px;background:#f1e4fb;font-weight:700;font-size:12px}
 .pill.delivered{background:#d9f2df}.pill.placed{background:#ffe4c7}
 
+/* ===== VIDEO-STYLE DESIGN: bold type + floating product + bento ===== */
+:root{--ink2:#12041f;--cream:#fff3e2;--pink:#ff4d7e;--mint:#7ef0c9;--sky:#8fd3ff}
+body{background:#fff8ee}
+.topnav{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:16px 20px;max-width:1240px;margin:auto}
+.logo{font-weight:1000;letter-spacing:.5px;font-size:20px;color:#fff}.logo span{color:var(--yellow)}
+.navlinks{display:flex;gap:8px;align-items:center}.navlinks a{color:#fff;text-decoration:none;font-weight:800;font-size:14px;padding:9px 14px;border-radius:99px;background:#ffffff1c;backdrop-filter:blur(8px)}
+.navlinks a.hot{background:var(--yellow);color:#431407}
+@media(max-width:640px){.navlinks a:not(.hot){display:none}}
+.hero{padding:86px 16px 0;background:radial-gradient(720px 460px at 50% 38%,#ff7a1a55,transparent 62%),radial-gradient(520px 380px at 88% 8%,#ff4d7e44,transparent 60%),linear-gradient(165deg,#12041f,#2a0a45 55%,#4b1478);text-align:center;clip-path:polygon(0 0,100% 0,100% calc(100% - 34px),0 100%)}
+.hero::before{opacity:.16}.hero::after{background:linear-gradient(180deg,transparent 40%,#12041f88)}
+.ring{position:absolute;left:50%;top:47%;width:min(88vw,560px);aspect-ratio:1;transform:translate(-50%,-50%);border:2px solid #ffc21c66;border-radius:50%;box-shadow:0 0 90px #ff7a1a66,inset 0 0 90px #ff4d7e33;animation:ringPulse 4s ease-in-out infinite;z-index:1}
+.ring::after{content:"";position:absolute;inset:34px;border:2px dashed #ffffff33;border-radius:50%}
+@keyframes ringPulse{50%{transform:translate(-50%,-50%) scale(1.045);box-shadow:0 0 130px #ff7a1a88,inset 0 0 110px #ff4d7e44}}
+.hero-type{position:relative;z-index:2;line-height:.86;text-transform:uppercase;font-weight:1000;letter-spacing:-.02em}
+.hero-type .l1{display:block;font-size:clamp(52px,13.5vw,138px);color:#fff;text-shadow:0 14px 44px #000a}
+.hero-type .l2{display:block;font-size:clamp(52px,13.5vw,138px);color:transparent;-webkit-text-stroke:2.5px var(--yellow);text-shadow:none}
+.hero-plate{position:relative;z-index:3;width:min(72vw,390px);aspect-ratio:1;object-fit:cover;border-radius:50%;border:8px solid #fff3e2;box-shadow:0 34px 80px #000c,0 0 0 14px #ffffff14;margin:-8vw auto 0;display:block;animation:plateFloat 4.6s ease-in-out infinite}
+@media(min-width:900px){.hero-plate{margin-top:-96px}}
+@keyframes plateFloat{50%{transform:translateY(-18px) rotate(-2.5deg)}}
+.hero .tag{position:relative;z-index:3;font-size:clamp(16px,2.6vw,21px);font-weight:700;max-width:640px;margin:22px auto 0}
+.pillrow{position:relative;z-index:3;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:20px auto 8px;max-width:820px}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:10px 16px;border-radius:99px;font-weight:900;font-size:14px;text-decoration:none}
+.pill.yellow{background:var(--yellow);color:#431407}.pill.glass{background:#ffffff20;color:#fff;backdrop-filter:blur(8px);border:1px solid #ffffff3d}
+.pill.orange{background:var(--orange);color:#fff;box-shadow:0 14px 30px #ff7a1a66;font-size:16px;padding:14px 26px}
+.hero .addr,.hero .phones{position:relative;z-index:3}
+.hero-bottom{height:56px}
+.marquee{background:var(--ink2);color:var(--yellow);overflow:hidden;transform:rotate(-1.2deg) scale(1.03);margin:-8px 0 8px;padding:13px 0;font-weight:1000;letter-spacing:2px;white-space:nowrap}
+.marquee div{display:inline-block;animation:marq 20s linear infinite}
+@keyframes marq{to{transform:translateX(-50%)}}
+.bento{max-width:1180px;margin:26px auto 6px;padding:0 16px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.bento .box{border-radius:26px;padding:22px;position:relative;overflow:hidden;min-height:150px;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;color:var(--ink2)}
+.bento .box h3{font-size:clamp(21px,3vw,32px);line-height:1.02;text-transform:uppercase;font-weight:1000}
+.bento .box p{font-weight:700;opacity:.85}
+.bento .tagpill{align-self:flex-start;background:#12041f;color:#fff;padding:6px 12px;border-radius:99px;font-size:12px;font-weight:900;letter-spacing:1px}
+.box.special{grid-column:span 2;grid-row:span 2;min-height:330px;color:#fff;padding:0}
+.box.special img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.box.special:hover img{transform:scale(1.08) rotate(.6deg)}
+.box.special .shade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 34%,#12041fd9)}
+.box.special .in{position:relative;padding:24px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.pricepill{background:var(--yellow);color:#431407;font-weight:1000;padding:8px 14px;border-radius:99px}
+.box.delivery{background:linear-gradient(140deg,#ffd166,#ff7a1a)}
+.box.radius{background:linear-gradient(140deg,#a7f3d0,#34d399)}
+.box.gamebox{background:linear-gradient(140deg,#c4b5fd,#7c3aed);color:#fff;text-decoration:none}
+.box.best{background:#fff;border:3px solid #12041f;box-shadow:7px 7px 0 #12041f}
+.box.contact{background:linear-gradient(140deg,#fda4af,#ff4d7e);color:#fff}
+.box.diag{clip-path:polygon(0 0,100% 0,100% calc(100% - 22px),0 100%)}
+@media(max-width:820px){.bento{grid-template-columns:repeat(2,1fr)}.box.special{grid-column:span 2;min-height:290px}}
+.sec-title{max-width:1180px;margin:44px auto 0;padding:0 16px;font-size:clamp(34px,6vw,58px);font-weight:1000;text-transform:uppercase;line-height:.95;color:var(--ink2)}
+.sec-title span{color:transparent;-webkit-text-stroke:2px var(--purple)}
+.catbar{top:0;padding:12px 14px;background:#fff8eef2;gap:10px}
+.catbar a{background:#fff;border:2px solid #12041f;box-shadow:3px 3px 0 #12041f;color:var(--ink2)}
+.catbar a:hover,.catbar a:active{background:var(--yellow);color:#431407}
+.searchwrap input{border:3px solid #12041f;border-radius:99px;box-shadow:5px 5px 0 #12041f;padding:15px 20px}
+.cat h2{font-size:clamp(26px,4.5vw,40px);text-transform:uppercase;font-weight:1000;color:var(--ink2);border:0;padding:0}
+.cat h2::after{content:"";display:block;width:74px;height:7px;border-radius:99px;background:linear-gradient(90deg,var(--orange),var(--pink));margin-top:7px}
+.grid{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+.card{border-radius:28px;border:2.5px solid #12041f;box-shadow:6px 6px 0 #12041f14;padding-bottom:16px}
+.card:hover,.card:active{box-shadow:8px 10px 0 #12041f2b}
+.card .imgwrap{border-radius:0;clip-path:polygon(0 0,100% 0,100% calc(100% - 16px),0 100%)}
+.card img{height:190px;border-radius:0}
+.card h3,.card .desc,.card .sizebtns,.card .qtyrow{margin-left:16px;margin-right:16px}
+.card h3{margin-top:14px;font-size:19px;font-weight:900}
+.badge-price{position:absolute;left:12px;bottom:22px;z-index:2;background:var(--yellow);color:#431407;font-weight:1000;padding:7px 12px;border-radius:99px;box-shadow:0 8px 18px #0005}
+.vegdot{position:absolute;right:12px;top:12px;z-index:2;width:24px;height:24px;border-radius:7px;background:#fff;display:grid;place-items:center;box-shadow:0 6px 14px #0004}
+.vegdot i{width:12px;height:12px;border-radius:50%;background:#1d9e4b;display:block}
+.vegdot.nonveg i{background:#b91c1c;border-radius:2px;transform:rotate(45deg)}
+.sizebtns button{border-radius:99px;border-color:#12041f}
+.qtyrow button{background:var(--ink2);box-shadow:3px 3px 0 var(--orange)}
+.gamesec,.mapsec{max-width:1180px}
+.diagsec{clip-path:polygon(0 26px,100% 0,100% calc(100% - 26px),0 100%);background:linear-gradient(150deg,#2a0a45,#6d28a8);color:#fff;padding:64px 16px;margin:30px auto}
+.diagsec h2{font-size:clamp(30px,5vw,48px);text-transform:uppercase;font-weight:1000}
+footer{background:var(--ink2)}
+
 .demo-note{background:#fff3cd;color:#664d03;text-align:center;padding:10px 14px;font-size:14px;font-weight:600}
 .hidden{display:none!important}
 .sizebtns{display:flex;gap:6px;margin:8px 0}.sizebtns button{flex:1;padding:7px;border:2px solid #e5d3f7;background:#fff;border-radius:10px;font-weight:700;cursor:pointer}
@@ -112,19 +185,41 @@ button:active,.cta:active{transform:scale(.94)}
 .gamesec canvas{box-shadow:0 18px 40px #6d28a855;animation:floaty 6s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.card{opacity:1;transform:none}}
 
+
+/* design CSS frontend/style.css se aata hai */
+
 .qtyrow button{width:34px;height:34px;border-radius:50%;border:none;background:var(--orange);color:#fff;font-size:18px;font-weight:800;cursor:pointer}
 </style></head><body>
 <div class="demo-note">📱 Ye mobile demo hai — order isi phone/browser mein save hota hai. Asli order system laptop/backend ya domain hosting par chalega.</div>
-<header class="hero"><img class="float-dish a" src="https://lh3.googleusercontent.com/JJFsRGIKlTgo9gUPzsHMSvd04aN9CTtSV6vemM99_P1CWwK2h0K1thCTePWViedBPfNwYgAAqfq0AyRkqLJx3j8341pJ-ubks0fkgB7J=s0-rw" alt="Malai Chaap"><img class="float-dish b" src="https://static.vecteezy.com/system/resources/previews/013/754/813/large_2x/tandoori-momo-veg-or-non-veg-in-red-and-cream-sauce-served-with-sauce-nepal-and-tibet-recipe-free-photo.jpg" alt="Tandoori Momos"><div class="hero-in"><div class="badge">🛵 FREE DELIVERY • 4.5 KM KE ANDAR</div>
-<h1>G Y <span>CHAAP</span> CORNER</h1>
-<p class="tag">Chaap • Momos • Noodles • Tandoori Snacks — garam, fresh, 15–20 minute mein ghar par!</p>
+<header class="hero">
+<nav class="topnav"><div class="logo">G Y <span>CHAAP</span> CORNER</div>
+<div class="navlinks"><a href="#menu">Menu</a><a href="#gameSec">Game</a><a href="gy-chaap-admin.html">Owner</a><a class="hot" href="tel:9716173555">📞 Order Karo</a></div></nav>
+<div class="ring"></div>
+<div class="hero-type"><span class="l1">G Y CHAAP</span><span class="l2">CORNER</span></div>
+<img class="hero-plate" src="https://static.vecteezy.com/system/resources/previews/013/754/813/large_2x/tandoori-momo-veg-or-non-veg-in-red-and-cream-sauce-served-with-sauce-nepal-and-tibet-recipe-free-photo.jpg" alt="Tandoori Momos plate">
+<p class="tag">Chaap • Momos • Noodles • Tandoori — garam, fresh, 15–20 minute mein ghar par!</p>
+<div class="pillrow"><span class="pill yellow">🛵 FREE DELIVERY • 4.5 KM</span>
+<a class="pill orange" href="#menu">Order Now ↓</a>
+<a class="pill glass" href="tel:9716173555">📞 9716173555</a></div>
 <p class="addr" id="shopAddr"></p><p class="phones" id="shopPhones"></p>
-<a class="cta" href="#menu">Menu Dekho ↓</a></div></header>
+<div class="hero-bottom"></div></header>
+<div class="marquee"><div>MALAI CHAAP ✦ TANDOORI MOMOS ✦ HAKKA NOODLES ✦ PANEER TIKKA ✦ KURKURE MOMOS ✦ BUTTER CHICKEN ✦ KATHI ROLLS ✦ MALAI CHAAP ✦ TANDOORI MOMOS ✦ HAKKA NOODLES ✦ PANEER TIKKA ✦ KURKURE MOMOS ✦ BUTTER CHICKEN ✦ KATHI ROLLS ✦&nbsp;</div></div>
+<section class="bento">
+<div class="box special"><img src="https://lh3.googleusercontent.com/JJFsRGIKlTgo9gUPzsHMSvd04aN9CTtSV6vemM99_P1CWwK2h0K1thCTePWViedBPfNwYgAAqfq0AyRkqLJx3j8341pJ-ubks0fkgB7J=s0-rw" alt="Malai Masala Chaap"><div class="shade"></div>
+<div class="in"><span class="tagpill">⭐ AAJ KA SPECIAL</span><h3>Malai Masala Chaap</h3>
+<p>Creamy, smoky, dukaan ki sabse mashhoor plate.</p><span class="pricepill">Half ₹130 • Full ₹200</span></div></div>
+<div class="box delivery diag"><span class="tagpill">🛵 DELIVERY</span><h3>Free Delivery</h3><p>15–20 minute mein garam khana ghar par.</p></div>
+<div class="box radius"><span class="tagpill">📍 AREA</span><h3>4.5 KM</h3><p>Samalkha ke aas-paas har gali mein.</p></div>
+<div class="box best"><span class="tagpill">🔥 BESTSELLER</span><h3>Veg Tandoor Momos</h3><p>Smoky tandoor + chutney.</p><span class="pricepill">₹110 / ₹170</span></div>
+<a class="box gamebox diag" href="#gameSec"><span class="tagpill">🎮 WAIT GAME</span><h3>Game Khelo</h3><p>Order aane tak chaap catch karo!</p></a>
+<div class="box contact"><span class="tagpill">📞 ORDER</span><h3>Call Karo</h3><p>9716173555<br>7011260144 • 9643131415</p></div>
+</section>
+<h2 class="sec-title">Poora <span>Menu</span></h2>
 <nav class="catbar" id="catbar"></nav>
 <div class="searchwrap"><input id="search" type="search" placeholder="🔍 Dish dhoondho… jaise momos, chaap, noodles"></div>
 <main id="menu"></main>
 <section class="mapsec"><h2>📍 Dukaan ki Location</h2><iframe id="mapFrame" loading="lazy" title="Shop location map" style="width:100%;height:300px;border:0;border-radius:14px"></iframe></section>
-<section class="gamesec" id="gameSec"><h2>🎮 Order ka wait karte hue game khelo!</h2>
+<section class="gamesec diagsec" id="gameSec"><h2>🎮 Order ka wait karte hue game khelo!</h2>
 <p>Ladke ko left-right ghumao aur girti chaap-momos catch karo. Touch, mouse ya arrow keys.</p>
 <canvas id="game" width="360" height="420" style="max-width:100%;background:linear-gradient(#2a0a45,#6d28a8);border-radius:16px"></canvas>
 <div class="gamebar"><span id="score">Score: 0</span> <button id="startGame" class="btn">▶ Game Shuru Karo</button></div></section>
@@ -1511,7 +1606,8 @@ function render(q=''){
     html+=`<section class="cat" id="cat-${cat.replace(/[^a-z0-9]+/gi,'-')}"><h2>${cat}</h2><div class="grid">`;
     for(const it of items){
       const sizes=it.half&&it.full&&it.half!==it.full?['half','full']:['full'];
-      html+=`<div class="card reveal"><div class="imgwrap"><img loading="lazy" src="${it.img}" alt="${it.name}" onerror="this.outerHTML='<div style=&quot;height:140px;display:grid;place-items:center;font-size:64px;background:linear-gradient(135deg,#9333c7,#ff7a1a);border-radius:12px&quot;>${it.emoji||'🍽️'}</div>'"></div>
+      const nonveg=/chicken|mutton|egg/i.test(it.name);
+      html+=`<div class="card reveal"><div class="imgwrap"><img loading="lazy" src="${it.img}" alt="${it.name}" onerror="this.outerHTML='<div style=&quot;height:190px;display:grid;place-items:center;font-size:64px;background:linear-gradient(135deg,#9333c7,#ff7a1a)&quot;>${it.emoji||'🍽️'}</div>'"><span class="vegdot ${nonveg?'nonveg':''}" title="${nonveg?'Non-veg':'Veg'}"><i></i></span><span class="badge-price">₹${it.half&&it.full&&it.half!==it.full?it.half+' / ₹'+it.full:(it.full||it.half)}</span></div>
       <h3>${it.emoji||''} ${it.name}</h3><p class="desc">${it.desc||''}</p>
       <div class="sizebtns">${sizes.map((s,i)=>`<button class="${i===sizes.length-1?'sel':''}" onclick="selSize(this,${it.id},'${s}')">${s==='half'?'Half':'Full'} ₹${price(it,s)}</button>`).join('')}</div>
       <div class="qtyrow"><button onclick="add(${it.id},-1)">−</button><b id="qty-${it.id}">0</b><button onclick="add(${it.id},1)">+</button><span style="margin-left:auto;font-weight:800;color:var(--purple)">₹${price(it,sizes[sizes.length-1])}</span></div></div>`;
