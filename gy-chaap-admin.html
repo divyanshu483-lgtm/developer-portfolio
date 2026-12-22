@@ -1,0 +1,122 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G Y Chaap Corner — Owner Admin Demo</title><style>*{box-sizing:border-box;margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+:root{--purple:#6d28a8;--deep:#2a0a45;--orange:#ff7a1a;--yellow:#ffc21c;--bg:#fff7ef;--ink:#241432}
+html{scroll-behavior:smooth}body{background:var(--bg);color:var(--ink)}
+.hero{background:linear-gradient(160deg,var(--deep),var(--purple) 60%,#9333c7);color:#fff;text-align:center;padding:44px 16px 36px}
+.badge{display:inline-block;background:var(--yellow);color:#5b2c00;font-weight:800;padding:6px 14px;border-radius:99px;font-size:13px;animation:pulse 2s infinite}
+@keyframes pulse{50%{transform:scale(1.05)}}
+.hero h1{font-size:clamp(34px,8vw,58px);letter-spacing:1px;margin:14px 0 6px}
+.hero h1 span{color:var(--yellow)}
+.tag{font-size:17px;opacity:.95}.addr,.phones{margin-top:8px;font-size:14px;opacity:.9}
+.phones a{color:var(--yellow);font-weight:700;text-decoration:none}
+.cta{display:inline-block;margin-top:18px;background:var(--orange);color:#fff;font-weight:800;padding:13px 28px;border-radius:99px;text-decoration:none;box-shadow:0 8px 20px #0005;transition:.2s}
+.cta:hover{transform:translateY(-2px)}
+.catbar{position:sticky;top:0;z-index:20;display:flex;gap:8px;overflow-x:auto;padding:10px;background:#fff;box-shadow:0 2px 10px #0002;scrollbar-width:none}
+.catbar a{flex:none;padding:8px 14px;border-radius:99px;background:#f1e4fb;color:var(--deep);text-decoration:none;font-weight:700;font-size:14px}
+.catbar a:hover{background:var(--purple);color:#fff}
+.searchwrap{padding:14px 16px 0;max-width:1100px;margin:auto}
+.searchwrap input{width:100%;padding:13px 16px;border:2px solid #e5d3f7;border-radius:14px;font-size:16px}
+main{max-width:1100px;margin:auto;padding:10px 16px 90px}
+.cat h2{margin:30px 0 14px;color:var(--purple);font-size:26px;border-left:6px solid var(--orange);padding-left:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.card{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 4px 16px #6d28a822;transition:.25s;animation:up .5s both}
+.card:hover{transform:translateY(-4px);box-shadow:0 12px 26px #6d28a833}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+.ph{height:140px;background:linear-gradient(135deg,var(--purple),var(--orange));display:grid;place-items:center;font-size:56px;position:relative}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card .bd{padding:14px}.card h3{font-size:17px}.card p{font-size:13px;color:#6b5b7a;margin:5px 0 10px}
+.sizes{display:flex;gap:8px;margin-bottom:10px}
+.sizes button{flex:1;padding:8px;border:2px solid #e5d3f7;background:#fff;border-radius:10px;font-weight:700;cursor:pointer}
+.sizes button.on{background:var(--purple);color:#fff;border-color:var(--purple)}
+.add{width:100%;padding:11px;border:0;border-radius:12px;background:var(--orange);color:#fff;font-weight:800;font-size:15px;cursor:pointer;transition:.2s}
+.add:active{transform:scale(.97)}
+.mapsec,.gamesec{max-width:1100px;margin:auto;padding:10px 16px 40px;text-align:center}
+.mapsec iframe{width:100%;height:320px;border:0;border-radius:18px;margin-top:14px}
+#game{background:linear-gradient(#3b1166,#7c2db8);border-radius:18px;max-width:100%;touch-action:none;margin-top:14px}
+.gamebar{display:flex;gap:14px;justify-content:center;align-items:center;margin-top:12px;font-weight:800}
+.btn{background:var(--purple);color:#fff;border:0;padding:12px 22px;border-radius:99px;font-weight:800;cursor:pointer;font-size:15px}
+.btn.ghost{background:#fff;color:var(--purple);border:2px solid var(--purple);width:100%;margin:8px 0}
+.btn.big{width:100%;background:var(--orange);padding:15px;font-size:17px}
+.cartbtn{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:30;background:#1d7a2e;color:#fff;border:0;padding:15px 30px;border-radius:99px;font-weight:800;font-size:16px;box-shadow:0 10px 24px #0006;cursor:pointer}
+.hidden{display:none!important}
+.modal{position:fixed;inset:0;background:#000a;z-index:40;display:grid;place-items:end center}
+.sheet{background:#fff;width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:22px;position:relative;animation:up .3s}
+@media(min-width:640px){.modal{place-items:center}.sheet{border-radius:22px}}
+.sheet h2{margin-bottom:14px}.sheet.center{text-align:center}
+.close{position:absolute;right:14px;top:12px;border:0;background:#f1e4fb;width:34px;height:34px;border-radius:50%;font-weight:800;cursor:pointer}
+.ci{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #eee}
+.qty button{width:30px;height:30px;border-radius:50%;border:2px solid var(--purple);background:#fff;font-weight:800;cursor:pointer}
+.totalrow{font-size:18px;margin:14px 0}
+.sheet input,.sheet textarea{width:100%;padding:12px;border:2px solid #e5d3f7;border-radius:12px;margin:6px 0;font-size:15px}
+.locmsg{margin:8px 0;font-weight:700;min-height:20px}
+.timer{font-size:56px;font-weight:900;color:var(--purple);margin:10px}
+.bar{height:12px;background:#eee;border-radius:99px;overflow:hidden;margin:14px 0}
+#barFill{height:100%;width:0;background:linear-gradient(90deg,var(--orange),#1d7a2e);transition:width 1s linear}
+footer{background:var(--deep);color:#fff;text-align:center;padding:30px 16px}
+footer a{color:var(--yellow)}
+/* admin */
+.wrap{max-width:1100px;margin:auto;padding:18px 16px 60px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:18px 0}
+.stat{background:#fff;border-radius:16px;padding:18px;box-shadow:0 4px 14px #0001;text-align:center}
+.stat b{font-size:30px;color:var(--purple);display:block}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden}
+th,td{padding:10px;text-align:left;border-bottom:1px solid #eee;font-size:14px}
+th{background:var(--purple);color:#fff}
+.order{background:#fff;border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 4px 14px #0001}
+.order.new{outline:3px solid var(--orange);animation:pulse 1s 3}
+.pill{padding:3px 10px;border-radius:99px;background:#f1e4fb;font-weight:700;font-size:12px}
+.pill.delivered{background:#d9f2df}.pill.placed{background:#ffe4c7}
+
+.demo-note{background:#fff3cd;color:#664d03;text-align:center;padding:10px 14px;font-size:14px;font-weight:600}
+.hidden{display:none!important}
+.sizebtns{display:flex;gap:6px;margin:8px 0}.sizebtns button{flex:1;padding:7px;border:2px solid #e5d3f7;background:#fff;border-radius:10px;font-weight:700;cursor:pointer}
+.sizebtns button.sel{background:var(--purple);color:#fff;border-color:var(--purple)}
+.card img{width:100%;height:140px;object-fit:cover;border-radius:12px;background:linear-gradient(135deg,#9333c7,#ff7a1a)}
+.qtyrow{display:flex;align-items:center;gap:10px}.qtyrow button{width:34px;height:34px;border-radius:50%;border:none;background:var(--orange);color:#fff;font-size:18px;font-weight:800;cursor:pointer}
+
+.wrap{max-width:800px;margin:auto;padding:16px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.stat{background:#fff;border-radius:14px;padding:16px;box-shadow:0 2px 10px #0001}.stat b{font-size:22px;color:var(--purple)}
+</style></head><body>
+<div class="demo-note">📱 Owner demo — ye page usi phone/browser ke orders dikhata hai jisme customer page se order hua ho. Asli system backend/domain par chalega.</div>
+<header class="hero"><h1 style="font-size:34px">👑 Owner Panel</h1><p>G Y CHAAP CORNER</p>
+<button id="notifBtn" class="cta" style="border:none;cursor:pointer">🔔 Order Notification ON Karo</button></header>
+<div class="wrap"><div class="cards">
+<div class="stat">Aaj ki bikri<br><b id="totalSales">₹0</b></div>
+<div class="stat">Aaj ke orders<br><b id="totalOrders">0</b></div>
+<div class="stat">Sabse zyada bika<br><b id="mostSold" style="font-size:16px">—</b></div>
+<div class="stat">Sabse kam bika<br><b id="leastSold" style="font-size:16px">—</b></div></div>
+<h2 style="margin:24px 0 8px;color:var(--purple)">📊 Item-wise bikri (zyada → kam)</h2><div id="salesTable"></div>
+<h2 style="margin:24px 0 8px;color:var(--purple)">🧾 Orders</h2><div id="orderList"></div>
+<p style="margin:20px 0"><a href="gy-chaap.html">← Customer website kholo</a></p></div>
+<script>
+const $=id=>document.getElementById(id);let seen=new Set(JSON.parse(localStorage.getItem('gy_seen')||'[]'));let first=true;
+function orders(){return JSON.parse(localStorage.getItem('gy_orders')||'[]')}
+function beep(){try{const a=new(window.AudioContext||window.webkitAudioContext)();const o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.frequency.value=880;g.gain.value=.15;o.start();o.stop(a.currentTime+.35)}catch(e){}}
+$('notifBtn').onclick=()=>{if('Notification' in window)Notification.requestPermission();beep();alert('Notification ON — naya order aane par beep bajegi (ye page khula rakho)')};
+function setStatus(id,st){const os=orders();const o=os.find(x=>x.id===id);if(o){o.status=st;localStorage.setItem('gy_orders',JSON.stringify(os));render()}}
+function render(){
+  const os=orders();const today=new Date().toDateString();
+  const todays=os.filter(o=>new Date(o.time).toDateString()===today);
+  $('totalSales').textContent='₹'+todays.reduce((a,o)=>a+o.total,0);
+  $('totalOrders').textContent=todays.length;
+  const sales={};todays.forEach(o=>o.items.forEach(i=>{sales[i.name]=(sales[i.name]||0)+i.qty}));
+  const sorted=Object.entries(sales).sort((a,b)=>b[1]-a[1]);
+  $('mostSold').textContent=sorted.length?sorted[0][0]+' ('+sorted[0][1]+')':'—';
+  $('leastSold').textContent=sorted.length?sorted[sorted.length-1][0]+' ('+sorted[sorted.length-1][1]+')':'—';
+  $('salesTable').innerHTML=sorted.length?sorted.map(([n,q])=>`<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #eee"><span>${n}</span><b>${q} plate</b></div>`).join(''):'<p>Aaj abhi koi order nahi</p>';
+  // naya order?
+  const fresh=os.filter(o=>!seen.has(o.id));
+  if(fresh.length&&!first){beep();if('Notification' in window&&Notification.permission==='granted')new Notification('🔔 Naya Order! G Y Chaap Corner',{body:fresh[fresh.length-1].id+' • ₹'+fresh[fresh.length-1].total});}
+  fresh.forEach(o=>seen.add(o.id));localStorage.setItem('gy_seen',JSON.stringify([...seen]));first=false;
+  $('orderList').innerHTML=os.length?[...os].reverse().map(o=>`<div style="background:#fff;border-radius:14px;padding:14px;margin:10px 0;box-shadow:0 2px 10px #0001;${o.status==='placed'?'border:2px solid #ff7a1a':''}">
+    <b>${o.id}</b> • ₹${o.total} • ${new Date(o.time).toLocaleTimeString('en-IN')}<br>
+    👤 ${o.name} • 📞 ${o.phone}<br>📍 ${o.address}${o.distanceKm!=null?' • '+o.distanceKm+' km':''}${o.demo?' • 🧪demo':''}<br>
+    ${o.items.map(i=>`${i.name} (${i.size}) × ${i.qty}`).join(', ')}<br>
+    Status: <b>${o.status}</b><br>
+    <button class="btn" onclick="setStatus('${o.id}','preparing')">👨‍🍳 Preparing</button>
+    <button class="btn" onclick="setStatus('${o.id}','onway')">🛵 On the way</button>
+    <button class="btn" onclick="setStatus('${o.id}','delivered')">✅ Delivered</button></div>`).join(''):'<p>Abhi koi order nahi. Customer page se order karke dekho.</p>';
+}
+render();setInterval(render,3000);addEventListener('storage',render);
+</script></body></html>
