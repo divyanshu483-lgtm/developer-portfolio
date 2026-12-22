@@ -197,6 +197,7 @@ button:active,.cta:active{transform:scale(.94)}
 .qtyrow button{width:34px;height:34px;border-radius:50%;border:none;background:var(--orange);color:#fff;font-size:18px;font-weight:800;cursor:pointer}
 /* Mera Order + Cancel */
 .myorderbtn{position:fixed;left:14px;bottom:18px;z-index:60;background:#241432;color:#fff;border:3px solid #ffc21c;border-radius:99px;padding:13px 18px;font-weight:1000;box-shadow:0 12px 26px #0007;cursor:pointer}
+.orderbadge{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;margin-left:6px;border-radius:99px;background:#e11d48;color:#fff;font-size:13px;vertical-align:2px}
 .ordercard{position:relative;background:#fff;border:3px solid #241432;border-radius:20px;padding:16px;margin:14px 0;text-align:left;box-shadow:6px 6px 0 #24143222;overflow:hidden}
 .ordercard.cancelled{background:#fff1f2;border-color:#e11d48;opacity:.92}
 .ordercard .stamp{position:absolute;right:12px;top:38px;transform:rotate(-12deg);border:3px solid #e11d48;color:#e11d48;font-weight:1000;padding:3px 10px;border-radius:8px;letter-spacing:1px;background:#fff9}
@@ -245,7 +246,7 @@ button:active,.cta:active{transform:scale(.94)}
 <p>Ladke ko left-right ghumao aur girti chaap-momos catch karo. Touch, mouse ya arrow keys.</p>
 <canvas id="game" width="360" height="420" style="max-width:100%;background:linear-gradient(#2a0a45,#6d28a8);border-radius:16px"></canvas>
 <div class="gamebar"><span id="score">Score: 0</span> <button id="startGame" class="btn">▶ Game Shuru Karo</button></div></section>
-<button id="myOrderBtn" class="myorderbtn" onclick="openMyOrders()">🧾 Mera Order</button>
+<button id="myOrderBtn" class="myorderbtn" onclick="openMyOrders()">🧾 Mera Order<span id="myOrderBadge" class="orderbadge hidden">0</span></button>
 <button id="cartBtn" class="cartbtn hidden">🛒 Cart <span id="cartCount">0</span> • ₹<span id="cartTotal">0</span></button>
 <div id="myOrdersModal" class="modal hidden"><div class="sheet"><button class="close" data-close>✕</button>
 <h2>🧾 Mera Order</h2><p style="font-weight:700">Tumhare orders isi phone mein save hain. Order na chahiye to yahin se cancel kar sakte ho.</p>
@@ -1689,6 +1690,7 @@ function cancelOrder(id){
   if(!confirm('Pakka order '+id+' cancel karna hai?\n\nTotal: ₹'+o.total+'\n\nAgar tumne WhatsApp par order bhej diya tha, to cancel ke baad dukaan ko WhatsApp par batana zaroori hai.'))return;
   o.status='cancelled';o.cancelledAt=new Date().toISOString();saveOrders(os);
   clearInterval(timerInt);
+  updateMyOrderBadge();
   renderMyOrders();
   // track modal khula ho to wahi update karo
   if(!$('trackModal').classList.contains('hidden')&&currentTrackId===id)showTrack(o);
@@ -1716,6 +1718,11 @@ function renderMyOrders(){
   $('myOrdersList').innerHTML=os.length?os.map(orderCardHTML).join(''):'<p style="text-align:center;padding:24px">Abhi tak koi order nahi kiya 😅<br>Menu se kuch tasty add karo!</p>';
 }
 function openMyOrders(){renderMyOrders();$('myOrdersModal').classList.remove('hidden')}
+function updateMyOrderBadge(){
+  const active=getOrders().filter(o=>['placed','preparing','onway'].includes(o.status)).length;
+  const badge=$('myOrderBadge');if(!badge)return;
+  badge.textContent=active;badge.classList.toggle('hidden',active===0);
+}
 $('locBtn').onclick=()=>{
   $('locMsg').textContent='📍 Location dhoondh rahe hain…';
   navigator.geolocation.getCurrentPosition(p=>{
@@ -1743,7 +1750,7 @@ $('placeBtn').onclick=()=>{
     distanceKm:custLoc?custLoc.distanceKm:null,lat:custLoc?custLoc.lat:null,lng:custLoc?custLoc.lng:null,demo:demoSkip};
   const orders=JSON.parse(localStorage.getItem('gy_orders')||'[]');orders.push(order);
   localStorage.setItem('gy_orders',JSON.stringify(orders));localStorage.setItem('gy_last_order',order.id);
-  cart={};refreshCart();$('cartModal').classList.add('hidden');showTrack(order);
+  cart={};refreshCart();updateMyOrderBadge();$('cartModal').classList.add('hidden');showTrack(order);
 };
 let timerInt=null,currentTrackId=null;
 function showTrack(order){
@@ -1766,7 +1773,7 @@ function showTrack(order){
     const cur=orders.find(o=>o.id===order.id);
     const st=cur?cur.status:'placed';
     $('trackStatus').textContent=st==='cancelled'?'❌ Ye order cancel ho gaya hai. WhatsApp par bheja tha to dukaan ko cancel zaroor batao.':st==='delivered'?'✅ Delivered! Khaana pahunch gaya, enjoy karo 😋':st==='onway'?'🛵 Order nikal gaya hai, bas pahunchne wala hai!':st==='preparing'?'👨‍🍳 Khana ban raha hai…':'✅ Order mil gaya, khana banna shuru hoga…';
-    if(st==='delivered'||st==='cancelled'){clearInterval(timerInt);$('timer').textContent=st==='delivered'?'✅':'❌';$('trackCancelBtn').classList.add('hidden')}
+    if(st==='delivered'||st==='cancelled'){clearInterval(timerInt);$('timer').textContent=st==='delivered'?'✅':'❌';$('trackCancelBtn').classList.add('hidden');updateMyOrderBadge()}
   };
   tick();timerInt=setInterval(tick,1000);
 }
@@ -1782,10 +1789,14 @@ const _add=add;add=function(id,d){_add(id,d);if(d>0){const card=document.querySe
  setTimeout(()=>{f.remove();btn.classList.remove('bump');void btn.offsetWidth;btn.classList.add('bump')},780);}}};
 
 setTimeout(()=>render(),450);
-// purana order ho to status dikhao
-const lastId=localStorage.getItem('gy_last_order');
-if(lastId){const o=JSON.parse(localStorage.getItem('gy_orders')||'[]').find(x=>x.id===lastId);
-  if(o&&o.status!=='delivered'&&Date.now()-new Date(o.time)<60*60000)showTrack(o);}
+// Page khulte hi hamesha HOME (hero + menu) dikhega — purana order
+// (placed/cancelled/delivered) screen auto-open NAHI karega.
+// Mera Order sirf button dabane par khulta hai; active order ho to
+// floating button par chhota badge dikhta hai. Status background mein
+// poll hota hai, UI home hi rehti hai.
+updateMyOrderBadge();
+setInterval(updateMyOrderBadge,15000);
+addEventListener('storage',updateMyOrderBadge);
 </script>
 <script>// Catch-the-Chaap game — animated ladka (black turban, cream sweater)
 const cv=document.getElementById('game'),ctx=cv.getContext('2d');
