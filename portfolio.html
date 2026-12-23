@@ -3,247 +3,453 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Divyanshu Mishra — Portfolio ❌ Flex ✅</title>
-<meta name="description" content="Divyanshu Mishra — Website Developer, BTech CSE AI & ML student. Local businesses ke liye live ordering websites banata hoon.">
+<title>Divyanshu Mishra — Website Developer</title>
+<meta name="description" content="Divyanshu Mishra — website developer aur BTech CSE AI & ML student, Gurugram. Local businesses ke liye live ordering websites.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0a0614;--panel:#150d2b;--violet:#7c3aed;--violet2:#a855f7;--lime:#c8f169;--orange:#ff7a1a;--text:#f4f0ff;--muted:#b7a8d9;--border:#2c1d52}
 *{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#1b2328;--panel:#242f35;--panel2:#2a363d;--ink:#f2f4f3;--mut:#9fb0b5;--line:rgba(255,255,255,.09);--green:#a8c8a2;--gold:#e8c766}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:'Space Grotesk',sans-serif;overflow-x:hidden}
-::selection{background:var(--lime);color:#14092b}
-#glow{position:fixed;width:520px;height:520px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(168,85,247,.22),transparent 65%);transform:translate(-50%,-50%);z-index:0;left:50%;top:30%}
-nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:14px 5vw;background:rgba(10,6,20,.72);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
-.logo{font-family:Syne,sans-serif;font-weight:800;font-size:1.25rem}.logo span{color:var(--lime)}
-nav .links{display:flex;gap:8px}
-nav a{color:var(--text);text-decoration:none;font-size:.85rem;font-weight:700;padding:8px 14px;border:1px solid var(--border);border-radius:999px;transition:.25s}
-nav a:hover{background:var(--violet);border-color:var(--violet)}
-nav a.cta{background:var(--lime);color:#14092b;border-color:var(--lime)}
-@media(max-width:640px){nav .links a:not(.cta){display:none}}
-section{position:relative;z-index:1;padding:90px 5vw;max-width:1200px;margin:0 auto}
-.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:130px}
-.orb{position:absolute;border-radius:50%;filter:blur(2px);pointer-events:none}
-.orb1{width:340px;height:340px;right:-60px;top:12%;background:radial-gradient(circle at 35% 35%,#c084fc,#7c3aed 55%,#2e1065);opacity:.85;animation:float 7s ease-in-out infinite}
-.orb2{width:130px;height:130px;left:4%;bottom:14%;background:radial-gradient(circle at 35% 35%,#e7ffb0,#c8f169 55%,#5c7a12);animation:float 9s ease-in-out infinite reverse}
-.orb3{width:70px;height:70px;right:22%;bottom:22%;background:radial-gradient(circle at 35% 35%,#ffb37a,#ff7a1a 60%,#7a2e00);animation:float 6s ease-in-out infinite}
-@keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-26px) rotate(6deg)}}
-.badge{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--border);background:rgba(21,13,43,.8);padding:8px 16px;border-radius:999px;font-size:.85rem;font-weight:700;width:fit-content}
-.badge i{width:9px;height:9px;border-radius:50%;background:var(--lime);animation:pulse 1.6s infinite}
-@keyframes pulse{50%{opacity:.3;transform:scale(1.5)}}
-.avatar{width:92px;height:92px;border-radius:50%;object-fit:cover;border:3px solid var(--lime);margin:26px 0 6px;box-shadow:0 0 0 6px rgba(200,241,105,.15),0 18px 40px rgba(0,0,0,.5)}
-h1{font-family:Syne,sans-serif;font-weight:800;font-size:clamp(2.6rem,9vw,6.2rem);line-height:1.02;letter-spacing:-.01em}
-h1 .stroke{color:transparent;-webkit-text-stroke:2px var(--violet2)}
-.roleline{font-size:clamp(1.25rem,4vw,2rem);font-weight:700;margin-top:16px}
-#role{color:var(--lime)}
-.caret{display:inline-block;width:3px;height:1em;background:var(--lime);vertical-align:-.12em;margin-left:3px;animation:blink .8s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-.sub{color:var(--muted);font-size:1.05rem;line-height:1.65;max-width:620px;margin-top:18px}
-.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
-.btn{display:inline-block;text-decoration:none;font-weight:700;padding:15px 28px;border-radius:999px;transition:.25s;border:2px solid var(--lime)}
-.btn.solid{background:var(--lime);color:#14092b;box-shadow:0 10px 30px rgba(200,241,105,.25)}
-.btn.ghost{color:var(--text);border-color:var(--border)}
-.btn:hover{transform:translateY(-3px)}
-.stats{display:flex;gap:14px;flex-wrap:wrap;margin-top:44px}
-.stat{background:rgba(21,13,43,.85);border:1px solid var(--border);border-radius:20px;padding:16px 22px}
-.stat b{font-family:Syne,sans-serif;font-size:1.5rem;color:var(--lime);display:block}
-.stat span{color:var(--muted);font-size:.82rem}
-.marquee{overflow:hidden;background:var(--violet);transform:rotate(-1.6deg) scale(1.03);padding:14px 0;position:relative;z-index:2}
-.marquee div{display:flex;gap:34px;white-space:nowrap;font-family:Syne,sans-serif;font-weight:800;font-size:1.15rem;animation:scroll 22s linear infinite;width:max-content}
-@keyframes scroll{to{transform:translateX(-50%)}}
-h2{font-family:Syne,sans-serif;font-weight:800;font-size:clamp(2rem,6vw,3.4rem);line-height:1.08}
-h2 .hl{color:var(--lime)}
-.lead{color:var(--muted);margin-top:14px;max-width:640px;line-height:1.65}
-.reveal{opacity:0;transform:translateY(36px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--green);color:#16201a}
+nav{position:fixed;inset:0 0 auto 0;z-index:60;display:flex;align-items:center;gap:26px;padding:14px 34px;background:rgba(20,27,31,.72);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);font-size:12.5px;font-weight:500}
+nav .links{display:flex;gap:24px;flex-wrap:wrap}
+nav .links a{color:#cfd8da;opacity:.85;transition:.25s;cursor:pointer}
+nav .links a:hover,nav .links a.on{opacity:1;color:#fff;text-decoration:underline;text-underline-offset:5px}
+nav .clock{margin-left:auto;display:flex;gap:18px;color:var(--mut);white-space:nowrap;font-variant-numeric:tabular-nums}
+nav .clock b{color:#dfe7e8;font-weight:600}
+.string{position:fixed;top:0;right:56px;z-index:61;width:1px;height:120px;background:linear-gradient(rgba(255,255,255,.35),rgba(255,255,255,.12));pointer-events:none}
+.string::after{content:"";position:absolute;bottom:-5px;left:-3.5px;width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px rgba(232,199,102,.8)}
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:110px 7vw 0;position:relative;background:radial-gradient(900px 520px at 78% 30%,rgba(168,200,162,.10),transparent 60%),radial-gradient(700px 500px at 12% 80%,rgba(90,130,170,.10),transparent 60%),linear-gradient(180deg,#1e272c,#171f24)}
+.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center;max-width:1280px;margin:0 auto;width:100%}
+.eyebrow{font-size:13px;color:var(--mut);letter-spacing:.04em;margin-bottom:18px}
+.eyebrow i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:8px;box-shadow:0 0 8px var(--green)}
+h1{font-size:clamp(38px,5.2vw,68px);font-weight:800;letter-spacing:-.02em;line-height:1.08}
+h1 .dim{color:#7e8f94}
+.notebook{margin-top:26px;width:min(560px,92%);perspective:900px}
+.nb-page{position:relative;background:linear-gradient(180deg,#fdfdfa,#eceee8);color:#23282b;border-radius:6px 14px 14px 6px;padding:26px 30px 24px;box-shadow:0 24px 50px rgba(0,0,0,.45),inset 0 1px 0 #fff;transform:rotate(-1.2deg);transform-origin:top center}
+.nb-page.flip{animation:pageflip .65s ease}
+@keyframes pageflip{0%{transform:rotate(-1.2deg) rotateX(0)}45%{transform:rotate(-.4deg) rotateX(-72deg)}100%{transform:rotate(-1.2deg) rotateX(0)}}
+.nb-rings{position:absolute;top:-13px;left:26px;right:26px;display:flex;justify-content:space-between}
+.nb-rings span{width:9px;height:22px;border:2.5px solid #8b9499;border-radius:6px}
+.nb-role{font-size:clamp(26px,3.6vw,44px);font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+.nb-sub{margin-top:6px;font-size:13px;color:#6b7478;font-weight:500}
+.hero p.lead{margin-top:28px;color:var(--mut);font-size:16px;line-height:1.65;max-width:520px}
+.btns{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:12px;padding:13px 24px;border-radius:999px;font-weight:600;font-size:14.5px;transition:.3s;cursor:pointer;border:1px solid transparent}
+.btn.solid{background:#f4f5f2;color:#1a2126}
+.btn.solid .arr{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#1a2126;color:#fff;font-size:13px;transition:.3s}
+.btn.solid:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(0,0,0,.4)}
+.btn.solid:hover .arr{transform:rotate(-38deg)}
+.btn.ghost{border-color:rgba(255,255,255,.28);color:#e7edee;background:rgba(255,255,255,.03)}
+.btn.ghost:hover{border-color:#fff;transform:translateY(-2px)}
+.photo-wrap{justify-self:center;position:relative}
+.arch{width:min(320px,72vw);aspect-ratio:3/4.1;border-radius:170px 170px 22px 22px;padding:10px;background:linear-gradient(180deg,rgba(168,200,162,.35),rgba(255,255,255,.06));box-shadow:0 40px 80px rgba(0,0,0,.5)}
+.arch-in{width:100%;height:100%;border-radius:160px 160px 16px 16px;overflow:hidden;background:#2b383e}
+.arch-in img{width:100%;height:100%;object-fit:cover;object-position:center 22%}
+.photo-tag{position:absolute;left:-26px;bottom:52px;background:rgba(18,24,28,.88);border:1px solid var(--line);backdrop-filter:blur(8px);padding:9px 15px;border-radius:999px;font-size:12.5px;font-weight:600;box-shadow:0 12px 28px rgba(0,0,0,.45);animation:bob 4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.hero-foot{display:flex;justify-content:space-between;gap:16px;max-width:1280px;margin:64px auto 0;width:100%;padding:20px 0 26px;border-top:1px solid var(--line);font-size:10.5px;letter-spacing:.22em;color:#7e8f94;font-weight:600}
+section{padding:110px 7vw}
+.wrap{max-width:1280px;margin:0 auto}
+h2{font-size:clamp(32px,4.4vw,56px);font-weight:800;letter-spacing:-.02em}
+.sub{color:var(--mut);margin-top:14px;font-size:16px;line-height:1.65;max-width:620px}
+.doors{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-top:56px}
+.door-scene{perspective:1100px;cursor:pointer}
+.door-frame{position:relative;height:430px;border-radius:150px 150px 10px 10px;background:#10161a;border:6px solid #39464d;border-bottom:none;overflow:hidden;box-shadow:inset 0 0 60px rgba(0,0,0,.75),0 30px 50px rgba(0,0,0,.35)}
+.door-frame::before{content:"";position:absolute;inset:0;background:radial-gradient(300px 300px at 50% 38%,rgba(255,214,130,.30),transparent 70%);opacity:0;transition:.5s}
+.door-scene:hover .door-frame::before,.door-scene.open .door-frame::before{opacity:1}
+.door{position:absolute;inset:0;border-radius:144px 144px 6px 6px;transform-origin:left center;transition:transform .9s cubic-bezier(.22,.9,.26,1);box-shadow:inset -14px 0 30px rgba(0,0,0,.28),inset 3px 0 0 rgba(255,255,255,.18)}
+.door::before{content:"";position:absolute;inset:0;border-radius:inherit;background:repeating-linear-gradient(90deg,rgba(0,0,0,.10) 0 2px,transparent 2px 15px)}
+.door::after{content:"";position:absolute;inset:16px;border:2px solid rgba(0,0,0,.20);border-radius:132px 132px 6px 6px}
+.door-scene:hover .door{transform:rotateY(-38deg)}
+.door-scene.open .door{transform:rotateY(-104deg)}
+.d-blue{background:linear-gradient(160deg,#3f7fc4,#2c5f9c)}
+.d-slate{background:linear-gradient(160deg,#5a6672,#414c56)}
+.d-green{background:linear-gradient(160deg,#a9cba4,#86ab82)}
+.d-orange{background:linear-gradient(160deg,#d98a4e,#bc6c36)}
+.plate{position:absolute;top:96px;left:50%;transform:translateX(-50%);background:linear-gradient(180deg,#f3d67c,#ddb84e);color:#4a3a08;font-size:10.5px;font-weight:800;letter-spacing:.14em;text-align:center;padding:8px 14px;border-radius:4px;box-shadow:0 3px 8px rgba(0,0,0,.35);white-space:nowrap;z-index:2}
+.handle{position:absolute;right:26px;top:56%;width:44px;height:9px;border-radius:6px;background:linear-gradient(180deg,#f6dd8a,#c9a23e);box-shadow:0 3px 7px rgba(0,0,0,.4);z-index:2}
+.handle::before{content:"";position:absolute;left:-7px;top:-6px;width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fbeaa8,#c9a23e)}
+.handle::after{content:"";position:absolute;left:-2px;top:26px;width:9px;height:13px;border-radius:4px;background:#c9a23e}
+.door-cap{text-align:center;margin-top:16px;color:var(--mut);font-size:13.5px;font-weight:600}
+.door-cap b{color:var(--ink)}
+.page{display:none;padding:130px 7vw 90px;min-height:100svh;background:linear-gradient(180deg,#1e272c,#161e23)}
+.page.show{display:block;animation:pagein .6s ease}
+@keyframes pagein{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.page h2{font-size:clamp(38px,5.4vw,68px)}
+.back{position:sticky;bottom:26px;z-index:5;display:inline-flex;margin-top:44px;background:#2c383f;border:1px solid var(--line);padding:11px 20px;border-radius:999px;font-size:13.5px;font-weight:600;cursor:pointer;transition:.3s}
+.back:hover{background:#37464f;transform:translateX(-3px)}
+.stack{margin-top:52px;display:grid;gap:26px}
+.proj{position:sticky;top:96px;background:linear-gradient(150deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:28px;padding:44px;display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center;box-shadow:0 34px 60px rgba(0,0,0,.4);overflow:hidden}
+.proj .tag{display:flex;align-items:center;gap:12px;font-size:11px;letter-spacing:.2em;color:var(--mut);font-weight:700}
+.proj .ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:rgba(255,255,255,.07);border:1px solid var(--line)}
+.proj h3{font-size:clamp(26px,3vw,38px);font-weight:800;margin-top:16px;letter-spacing:-.01em}
+.proj p{color:var(--mut);line-height:1.7;margin-top:12px;font-size:15px;max-width:480px}
+.chips{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}
+.chip{font-size:12px;font-weight:600;color:#cfe0d2;border:1px solid rgba(168,200,162,.4);padding:6px 13px;border-radius:999px;background:rgba(168,200,162,.08)}
+.proj .go{margin-top:26px}
+.phone{justify-self:center;width:216px;height:440px;border-radius:38px;background:#0d1215;border:3px solid #3c4a51;padding:12px;box-shadow:0 34px 60px rgba(0,0,0,.55);transform:rotate(2.5deg);transition:.5s}
+.proj:hover .phone{transform:rotate(0) translateY(-6px)}
+.screen{width:100%;height:100%;border-radius:28px;overflow:hidden;background:#1c2428;position:relative;font-size:11px}
+.notch{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:74px;height:17px;background:#0d1215;border-radius:10px;z-index:3}
+.scr-head{padding:38px 16px 6px;font-weight:800;font-size:15px}
+.scr-sub{padding:0 16px;color:var(--mut);font-size:10.5px}
+.dish{display:flex;gap:10px;align-items:center;margin:12px 14px;background:#263137;border-radius:14px;padding:10px}
+.dish .ph{width:40px;height:40px;border-radius:11px;flex:none}
+.dish b{font-size:11.5px;display:block}
+.dish span{color:var(--gold);font-weight:700;font-size:11px}
+.scr-btn{margin:14px;background:#f4f5f2;color:#1a2126;text-align:center;font-weight:800;padding:11px;border-radius:999px;font-size:11.5px}
+.orb{width:118px;height:118px;margin:64px auto 14px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#bfe3ff,#3f7fc4 55%,#173a5e);box-shadow:0 0 44px rgba(90,160,230,.75),inset 0 0 30px rgba(255,255,255,.35);animation:orbp 3s ease-in-out infinite}
+@keyframes orbp{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.wave{display:flex;gap:4px;justify-content:center;align-items:flex-end;height:34px;margin-top:12px}
+.wave i{width:4px;border-radius:3px;background:#7db8e8;animation:wv 1.1s ease-in-out infinite}
+@keyframes wv{0%,100%{height:8px}50%{height:30px}}
+.bar-row{margin:14px 16px}
+.bar-row label{font-size:10px;color:var(--mut);display:flex;justify-content:space-between;margin-bottom:5px}
+.bar{height:8px;border-radius:6px;background:#2c383f;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#86ab82,#cfe0d2)}
+.swatch{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px}
+.swatch div{height:74px;border-radius:14px;padding:9px;font-size:9.5px;font-weight:800;letter-spacing:.08em}
+.chat-b{margin:12px 14px;padding:10px 13px;border-radius:16px;font-size:11px;line-height:1.5;max-width:82%}
+.chat-b.me{background:#2c5f9c;margin-left:auto;border-bottom-right-radius:5px}
+.chat-b.ai{background:#263137;border-bottom-left-radius:5px}
+.story{padding:0}
+.story-grid{display:grid;grid-template-columns:1fr 1fr;min-height:92svh}
+.story-left{background:linear-gradient(160deg,#9dbb98,#6f8f6e 55%,#4c6650);color:#16211a;padding:120px 7vw;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+.story-left::after{content:"";position:absolute;width:560px;height:560px;border-radius:50%;border:1px solid rgba(255,255,255,.25);right:-220px;bottom:-260px;box-shadow:0 0 0 60px rgba(255,255,255,.05),0 0 0 130px rgba(255,255,255,.04)}
+.story-left .eyebrow{color:#2c4030}.story-left .eyebrow i{background:#2c4030;box-shadow:none}
+.story-left h2{color:#101a12}
+.year{font-size:clamp(84px,11vw,168px);font-weight:900;letter-spacing:-.03em;line-height:1;color:#f4f7f0;text-shadow:0 18px 40px rgba(20,40,24,.35);margin-top:10px}
+.story-meta{margin-top:34px;font-size:12px;letter-spacing:.18em;font-weight:700;color:#24382a;display:flex;align-items:center;gap:16px}
+.story-meta .track{flex:1;max-width:220px;height:2px;background:rgba(20,40,24,.3);border-radius:2px;overflow:hidden}
+.story-meta .track i{display:block;height:100%;width:60%;background:#16211a}
+.story-right{background:#171f24;padding:120px 6vw;display:flex;flex-direction:column;justify-content:center}
+.tl{border-left:1px solid rgba(255,255,255,.16);margin-left:6px}
+.tl-item{position:relative;padding:0 0 38px 34px}
+.tl-item:last-child{padding-bottom:0}
+.tl-item::before{content:"";position:absolute;left:-5.5px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--green);box-shadow:0 0 0 5px rgba(168,200,162,.15)}
+.tl-item .when{font-size:11px;letter-spacing:.2em;color:var(--mut);font-weight:700}
+.tl-item h3{font-size:21px;font-weight:800;margin-top:7px}
+.tl-item p{color:var(--mut);font-size:14.5px;line-height:1.65;margin-top:7px;max-width:460px}
+.cta{background:linear-gradient(180deg,#141b1f,#10161a);border-top:1px solid var(--line)}
+.cta h2{font-size:clamp(40px,6vw,78px);line-height:1.06}
+.cta h2 .grn{color:var(--green)}
+.cta p{color:var(--mut);line-height:1.7;margin-top:22px;max-width:560px;font-size:16px}
+.cta .price{margin-top:18px;font-weight:700;color:#e7edee}
+.cta .price span{color:var(--gold)}
+.socials{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.socials a{border:1px solid var(--line);padding:11px 20px;border-radius:999px;font-size:13.5px;font-weight:600;transition:.3s;background:rgba(255,255,255,.03)}
+.socials a:hover{border-color:var(--green);transform:translateY(-2px)}
+footer{padding:30px 7vw;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:#71838a;font-size:12.5px;background:#10161a}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.25,1)}
 .reveal.in{opacity:1;transform:none}
-.word{display:inline-block;opacity:0;transform:translateY(26px) rotate(3deg);transition:.7s cubic-bezier(.2,.8,.2,1)}
-.in .word{opacity:1;transform:none}
-.doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px;margin-top:44px;perspective:1200px}
-.doorwrap{cursor:pointer}
-.doorframe{position:relative;height:300px;border-radius:22px;background:linear-gradient(160deg,#241147,#120826);border:1px solid var(--border);overflow:hidden}
-.doorinside{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:radial-gradient(circle at 50% 40%,rgba(200,241,105,.35),transparent 65%);text-align:center;padding:18px}
-.doorinside .big{font-size:2.6rem}
-.doorinside b{font-family:Syne,sans-serif;font-size:1.15rem}
-.doorinside span{color:var(--muted);font-size:.85rem}
-.door{position:absolute;inset:0;border-radius:22px;transform-origin:left center;transition:transform .9s cubic-bezier(.2,.8,.25,1);display:flex;flex-direction:column;justify-content:space-between;padding:22px;backface-visibility:hidden}
-.door h3{font-family:Syne,sans-serif;font-size:1.45rem;line-height:1.15}
-.door .num{font-family:Syne,sans-serif;font-weight:800;font-size:2.6rem;opacity:.35}
-.door .knob{position:absolute;right:18px;top:50%;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 0 14px rgba(255,255,255,.8)}
-.door .open-hint{font-weight:700;font-size:.85rem}
-.d1{background:linear-gradient(160deg,#7c3aed,#3b1470)}.d2{background:linear-gradient(160deg,#ff7a1a,#8a3400)}
-.d3{background:linear-gradient(160deg,#db2777,#6d0f3c)}.d4{background:linear-gradient(160deg,#0ea5a4,#064e4d)}
-.doorwrap:hover .door,.doorwrap.open .door{transform:rotateY(-72deg)}
-.panel{display:none;margin-top:26px;background:var(--panel);border:1px solid var(--border);border-radius:26px;padding:28px;animation:pop .5s cubic-bezier(.2,.8,.2,1)}
-.panel.show{display:block}
-@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.98)}}
-.projgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:18px}
-.proj{background:#0e0820;border:1px solid var(--border);border-radius:20px;padding:22px;transition:.3s;transform-style:preserve-3d;will-change:transform}
-.proj:hover{border-color:var(--violet2)}
-.proj .tag{font-size:.72rem;font-weight:700;letter-spacing:.08em;color:var(--lime);text-transform:uppercase}
-.proj h4{font-family:Syne,sans-serif;font-size:1.2rem;margin:8px 0}
-.proj p{color:var(--muted);font-size:.92rem;line-height:1.55}
-.proj a{display:inline-block;margin-top:14px;color:#14092b;background:var(--lime);font-weight:700;text-decoration:none;padding:9px 18px;border-radius:999px;font-size:.88rem}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:42px}
-.card{background:var(--panel);border:1px solid var(--border);border-radius:24px;padding:28px;transition:.3s;transform-style:preserve-3d;will-change:transform}
-.card:hover{border-color:var(--violet2)}
-.card .icon{font-size:2rem}.card h3{font-family:Syne,sans-serif;margin:12px 0 8px;font-size:1.25rem}
-.card p{color:var(--muted);line-height:1.6;font-size:.95rem}
-.price{margin-top:16px;font-family:Syne,sans-serif;font-weight:800;font-size:1.4rem;color:var(--lime)}
-.price small{color:var(--muted);font-size:.8rem;font-family:'Space Grotesk'}
-.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
-.chip{border:1px solid var(--border);background:var(--panel);padding:11px 20px;border-radius:999px;font-weight:700;transition:.25s}
-.chip:hover{background:var(--violet);transform:translateY(-3px) rotate(-1deg)}
-.timeline{margin-top:44px;border-left:2px solid var(--border);padding-left:28px;display:grid;gap:34px}
-.tl{position:relative}
-.tl::before{content:'';position:absolute;left:-37px;top:4px;width:16px;height:16px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 6px rgba(200,241,105,.15)}
-.tl b{font-family:Syne,sans-serif;color:var(--violet2);font-size:1.05rem}
-.tl h3{font-family:Syne,sans-serif;margin:4px 0 6px}
-.tl p{color:var(--muted);line-height:1.6;max-width:600px}
-.cta-box{background:linear-gradient(140deg,#2a1260,#150d2b 60%);border:1px solid var(--violet);border-radius:32px;padding:clamp(30px,6vw,64px);text-align:center;position:relative;overflow:hidden}
-.cta-box h2{font-size:clamp(2rem,7vw,4rem)}
-footer{padding:36px 5vw 50px;text-align:center;color:var(--muted);font-size:.9rem;position:relative;z-index:1}
-footer a{color:var(--lime);text-decoration:none;font-weight:700}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal,.word{opacity:1;transform:none}html{scroll-behavior:auto}}
+@media(max-width:900px){
+ nav{padding:12px 18px;gap:14px}nav .links{gap:14px;font-size:11.5px}nav .clock .date{display:none}.string{display:none}
+ .hero{padding:104px 22px 0}.hero-grid{grid-template-columns:1fr;gap:48px}
+ section{padding:80px 22px}.page{padding:110px 22px 70px}
+ .doors{grid-template-columns:1fr 1fr;gap:16px}.door-frame{height:320px}.plate{top:74px;font-size:9px}
+ .proj{grid-template-columns:1fr;padding:30px 24px;top:78px}.phone{width:196px;height:400px}
+ .story-grid{grid-template-columns:1fr}.story-left,.story-right{padding:80px 24px}
+ .hero-foot{font-size:9px;letter-spacing:.14em}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<div id="glow"></div>
 <nav>
-  <div class="logo">DIVYANSHU<span>.</span></div>
   <div class="links">
-    <a href="#doors">Projects</a><a href="#services">Services</a><a href="#journey">Journey</a>
-    <a class="cta" href="#contact">Project hai? 🚀</a>
+    <a data-nav="home" class="on">Home</a>
+    <a data-nav="websites">Websites</a>
+    <a data-nav="jarvis">JARVIS &amp; Apps</a>
+    <a data-nav="design">Design</a>
+    <a data-nav="story">My Story</a>
+    <a data-nav="contact">Contact</a>
   </div>
+  <div class="clock"><span>Local time <b id="clock">--:--</b></span><span class="date" id="date"></span></div>
 </nav>
+<div class="string"></div>
 
-<section class="hero">
-  <div class="orb orb1" data-parallax="0.05"></div><div class="orb orb2" data-parallax="-0.08"></div><div class="orb orb3" data-parallax="0.12"></div>
-  <div class="badge"><i></i> Portfolio ❌ &nbsp;Flex ✅ &nbsp;·&nbsp; Kaam ke liye available hoon</div>
-  <img class="avatar" src="data:image/jpeg;base64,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" alt="Divyanshu Mishra">
-  <h1>Hi, I'm<br>Divyanshu <span class="stroke">Mishra</span></h1>
-  <div class="roleline">Main hoon <span id="role"></span><span class="caret"></span></div>
-  <p class="sub">BTech CSE (AI &amp; ML) student, K.R. Mangalam University, Gurugram. Local businesses ke liye <b style="color:#fff">live ordering websites</b> banata hoon — menu, QR code, WhatsApp order, sab kuch phone par. Aur haan, apna JARVIS bhi banaya hai. 🤖</p>
-  <div class="btns">
-    <a class="btn solid" href="#doors">Mera kaam dekho ↓</a>
-    <a class="btn ghost" href="mailto:mishradivyanshu3108@gmail.com">Email karo ✉️</a>
+<main id="homeView">
+<header class="hero" id="top">
+  <div class="hero-grid">
+    <div>
+      <div class="eyebrow"><i></i>Website Developer &amp; Student</div>
+      <h1>Hi, I'm Divyanshu.<br><span class="dim">I am a</span></h1>
+      <div class="notebook"><div class="nb-page" id="nbPage">
+        <div class="nb-rings"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        <div class="nb-role" id="nbRole">Website Developer</div>
+        <div class="nb-sub" id="nbSub">dukaan ke liye live ordering website</div>
+      </div></div>
+      <p class="lead">BTech CSE AI &amp; ML student, K.R. Mangalam University, Gurugram. Local businesses ke liye aisi website banata hoon jisse seedha order aaye — menu, QR, WhatsApp order, sab kuch.</p>
+      <div class="btns">
+        <a class="btn solid" href="mailto:mishradivyanshu3108@gmail.com?subject=Website%20banwani%20hai">Project shuru karo <span class="arr">↗</span></a>
+        <a class="btn ghost" href="#doors">Mera kaam dekho</a>
+      </div>
+    </div>
+    <div class="photo-wrap">
+      <div class="arch"><div class="arch-in"><img src="data:image/jpeg;base64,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" alt="Divyanshu Mishra"></div></div>
+      <div class="photo-tag">Hi, milkar khushi hui 👋</div>
+    </div>
   </div>
-  <div class="stats">
-    <div class="stat"><b>132</b><span>dishes wali live menu website</span></div>
-    <div class="stat"><b>4.5 km</b><span>location check ke saath ordering</span></div>
-    <div class="stat"><b>24×7</b><span>QR scan = dukaan online</span></div>
-  </div>
-</section>
-
-<div class="marquee"><div id="mq"></div></div>
+  <div class="hero-foot"><span>AVAILABLE FOR WORK</span><span>GURUGRAM, INDIA</span><span>SCROLL TO EXPLORE ↓</span></div>
+</header>
 
 <section id="doors">
-  <div class="reveal"><h2 class="words">Magic happens behind the doors 🚪</h2>
-  <p class="lead">Har darwaze ke peeche mera ek kaam chhupa hai. Darwaze par tap karo, khul jayega — andar project live milega.</p></div>
-  <div class="doors" id="doorGrid"></div>
-  <div class="panel" id="panel"></div>
-</section>
-
-<section id="services">
-  <div class="reveal"><h2 class="words">Dukaan ke liye kya bana sakta hoon?</h2>
-  <p class="lead">Chhoti dukaan ho ya café — website aisi jo customer ko order karne par majboor kar de, aur owner ko WhatsApp par seedha order mile.</p></div>
-  <div class="cards">
-    <div class="card tilt reveal"><div class="icon">🛵</div><h3>Food Ordering Website</h3><p>Photo wala menu, cart, location check, timer, WhatsApp par seedha order aur QR code — customer scan kare, order kare, bas.</p><div class="price">₹4,999 <small>se shuru</small></div></div>
-    <div class="card tilt reveal"><div class="icon">🌐</div><h3>Business Website</h3><p>Café, salon, coaching ya koi bhi local business — sundar design, phone + laptop dono par smooth, Google par dikhne layak.</p><div class="price">₹4,999 <small>se shuru</small></div></div>
-    <div class="card tilt reveal"><div class="icon">👑</div><h3>Owner Admin Panel</h3><p>Aaj kitna bika, sabse zyada kya bika, kaunsa order aaya — owner ke liye alag website, bikri ka pura hisaab.</p><div class="price">Website ke <small>saath included</small></div></div>
-  </div>
-  <div class="chips reveal">
-    <span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">Python</span><span class="chip">SQLite</span><span class="chip">GitHub</span><span class="chip">AI &amp; ML seekh raha hoon</span><span class="chip">Animation &amp; Design</span>
-  </div>
-</section>
-
-<section id="journey">
-  <div class="reveal"><h2 class="words">Let's go back in time ⏳</h2></div>
-  <div class="timeline">
-    <div class="tl reveal"><b>2026</b><h3>BTech shuru 🎓</h3><p>K.R. Mangalam University, Gurugram mein BTech CSE (AI &amp; ML) join kiya. Coding zero se shuru ki — Python, web development, sab kuch khud seekha.</p></div>
-    <div class="tl reveal"><b>2026</b><h3>JARVIS banaya 🤖</h3><p>Apne Android phone ke liye Iron Man style voice assistant — "Jarvis" bolo, kaam ho jaye. Termux + Python se banaya, phir web version bhi live kiya.</p></div>
-    <div class="tl reveal"><b>2026</b><h3>Pehli client website live 🛵</h3><p>G Y Chaap Corner ke liye poori food ordering website — 132 dishes photo ke saath, 4.5 km location check, WhatsApp order, admin panel aur QR code. Sab live hai, khud test karke dekho.</p></div>
-    <div class="tl reveal"><b>Aage</b><h3>Fortuner wala sapna 🚙</h3><p>Abhi shuruaat hai. Har website, har client, sapne ki taraf ek kadam. Mehnat meri, bharosa aapka.</p></div>
-  </div>
-</section>
-
-<section id="contact">
-  <div class="cta-box reveal">
-    <h2>Project hai?<br><span style="color:var(--lime)">Saath mein banate hain.</span></h2>
-    <p class="lead" style="margin:18px auto 0">Dukaan ki website ho ya koi naya idea — message karo, baat karte hain. Pehle demo dikhaunga, pasand aaye tabhi aage badhenge.</p>
-    <div class="btns" style="justify-content:center">
-      <a class="btn solid" href="mailto:mishradivyanshu3108@gmail.com">✉️ Email karo</a>
-      <a class="btn ghost" href="https://www.instagram.com/ft.diivyanshu_" target="_blank" rel="noopener">📸 Instagram</a>
-      <a class="btn ghost" href="https://github.com/divyanshu483-lgtm" target="_blank" rel="noopener">💻 GitHub</a>
+  <div class="wrap">
+    <h2 class="reveal">Magic happens behind the doors</h2>
+    <p class="sub reveal">Chaar darwaze, chaar tarah ka kaam. Kisi bhi darwaze par tap karo — andar asli projects milenge, live link ke saath.</p>
+    <div class="doors">
+      <div class="door-scene reveal" data-open="websites"><div class="door-frame"><div class="door d-blue"><div class="plate">WEBSITES</div><div class="handle"></div></div></div><div class="door-cap"><b>Websites</b> · order wali live site</div></div>
+      <div class="door-scene reveal" data-open="jarvis"><div class="door-frame"><div class="door d-slate"><div class="plate">JARVIS &amp; APPS</div><div class="handle"></div></div></div><div class="door-cap"><b>JARVIS &amp; Apps</b> · phone wala assistant</div></div>
+      <div class="door-scene reveal" data-open="design"><div class="door-frame"><div class="door d-green"><div class="plate">DESIGN</div><div class="handle"></div></div></div><div class="door-cap"><b>Design</b> · smooth aur animated</div></div>
+      <div class="door-scene reveal" data-open="ai"><div class="door-frame"><div class="door d-orange"><div class="plate">AI PROJECTS</div><div class="handle"></div></div></div><div class="door-cap"><b>AI Projects</b> · data aur Python</div></div>
     </div>
   </div>
 </section>
 
-<footer>© 2026 Divyanshu Mishra · BTech CSE AI &amp; ML · K.R. Mangalam University, Gurugram<br>
-<a href="mailto:mishradivyanshu3108@gmail.com">mishradivyanshu3108@gmail.com</a> · <a href="https://www.instagram.com/ft.diivyanshu_" target="_blank" rel="noopener">@ft.diivyanshu_</a></footer>
+<section class="story" id="story">
+  <div class="story-grid">
+    <div class="story-left">
+      <div class="eyebrow"><i></i>My story</div>
+      <h2>Let's go back in time.</h2>
+      <div class="year">2026</div>
+      <div class="story-meta"><span>2026 — ABHI TAK</span><span class="track"><i></i></span><span>03 / 05</span></div>
+    </div>
+    <div class="story-right">
+      <div class="tl">
+        <div class="tl-item reveal"><div class="when">2026 · SHURUAAT</div><h3>BTech CSE AI &amp; ML shuru</h3><p>K.R. Mangalam University, Gurugram mein pehla saal. Coding bilkul basics se shuru ki — Python, HTML, CSS, JavaScript.</p></div>
+        <div class="tl-item reveal"><div class="when">2026 · JARVIS</div><h3>Apna JARVIS assistant banaya</h3><p>Android phone par Iron Man style assistant — awaaz se baat, flashlight, gaane, stocks, padhai mein madad. Termux + Python se step by step.</p></div>
+        <div class="tl-item reveal"><div class="when">2026 · PEHLA CLIENT KAAM</div><h3>GY Chaap Corner ki live website</h3><p>132 dishes ki photo wala menu, QR scan se order, 4.5 km location check, WhatsApp par order, admin panel — poori dukaan online.</p></div>
+        <div class="tl-item reveal"><div class="when">AAGE KA SAPNA</div><h3>Apni agency, apni pehchaan</h3><p>Padhai ke saath freelancing, phir internship, phir apni web agency. Sapna bada hai — mehnat usse bhi badi hogi.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="contact">
+  <div class="wrap">
+    <div class="eyebrow"><i></i>AVAILABLE FOR NEW WORK</div>
+    <h2 class="reveal">Got a project?<br><span class="grn">Saath mein banate hain.</span></h2>
+    <p class="reveal">Dukaan, cafe ya koi bhi local business — menu wali website, QR code, WhatsApp order aur admin panel ke saath. Pehle demo dikhaunga, pasand aaye tabhi aage badhenge.</p>
+    <div class="price reveal">Website <span>₹4,999</span> se shuru · 50% advance, baaki kaam pura hone par</div>
+    <div class="btns">
+      <a class="btn solid" href="mailto:mishradivyanshu3108@gmail.com?subject=Website%20banwani%20hai">Project shuru karo <span class="arr">↗</span></a>
+      <a class="btn ghost" href="#doors">Mera kaam dekho</a>
+    </div>
+    <div class="socials">
+      <a href="mailto:mishradivyanshu3108@gmail.com">✉️ Email</a>
+      <a href="https://www.instagram.com/ft.diivyanshu_" target="_blank" rel="noopener">📸 Instagram</a>
+      <a href="https://github.com/divyanshu483-lgtm" target="_blank" rel="noopener">💻 GitHub</a>
+    </div>
+  </div>
+</section>
+<footer><span>© 2026 Divyanshu Mishra</span><span>Gurugram, India · BTech CSE AI &amp; ML</span></footer>
+</main>
+
+<!-- ===== WEBSITES PAGE ===== -->
+<div class="page" id="page-websites"><div class="wrap">
+  <h2>Websites</h2>
+  <p class="sub">Local dukaanon ke liye live ordering websites — phone par khule, QR se khule, aur order seedha WhatsApp par aaye.</p>
+  <div class="stack">
+    <article class="proj">
+      <div><div class="tag"><span class="ico">🛵</span> LIVE WEBSITE · FOOD ORDERING</div>
+      <h3>GY Chaap Corner</h3>
+      <p>132 dishes, har dish ki photo, Half/Full price, cart, 4.5 km live-location check, 20-minute timer, waiting game aur WhatsApp par order. Customer QR scan karke seedha order karta hai.</p>
+      <div class="chips"><span class="chip">132 dishes</span><span class="chip">QR ordering</span><span class="chip">Location check</span><span class="chip">WhatsApp order</span></div>
+      <div class="go"><a class="btn solid" target="_blank" rel="noopener" href="https://divyanshu483-lgtm.github.io/developer-portfolio/order.html">Live website kholo <span class="arr">↗</span></a></div></div>
+      <div class="phone"><div class="screen"><div class="notch"></div>
+        <div class="scr-head">G Y Chaap Corner</div><div class="scr-sub">Samalkha, New Delhi · Free delivery 4.5 km</div>
+        <div class="dish"><div class="ph" style="background:linear-gradient(140deg,#d98a4e,#8a4b1f)"></div><div><b>Malai Masala Chaap</b><span>₹130 / ₹200</span></div></div>
+        <div class="dish"><div class="ph" style="background:linear-gradient(140deg,#a9cba4,#4c6650)"></div><div><b>Veg Tandoor Momos</b><span>₹110 / ₹170</span></div></div>
+        <div class="dish"><div class="ph" style="background:linear-gradient(140deg,#e8c766,#a87f1e)"></div><div><b>Hakka Noodles</b><span>₹120 / ₹190</span></div></div>
+        <div class="scr-btn">Order Karo →</div>
+      </div></div>
+    </article>
+    <article class="proj">
+      <div><div class="tag"><span class="ico">👑</span> OWNER PANEL · ADMIN</div>
+      <h3>Dukaan ka Admin Panel</h3>
+      <p>Dukaan wale ke liye alag website — aaj ki bikri, sabse zyada aur sabse kam bikne wali dish, order ki haalat. Customer wali site se bilkul alag, sirf owner ke liye.</p>
+      <div class="chips"><span class="chip">Daily sales</span><span class="chip">Best / worst seller</span><span class="chip">Order status</span></div>
+      <div class="go"><a class="btn solid" target="_blank" rel="noopener" href="https://divyanshu483-lgtm.github.io/developer-portfolio/admin.html">Admin dekho <span class="arr">↗</span></a></div></div>
+      <div class="phone"><div class="screen"><div class="notch"></div>
+        <div class="scr-head">Aaj ki Bikri</div><div class="scr-sub">GY Chaap Corner · Owner</div>
+        <div class="bar-row"><label><span>Malai Chaap</span><span>42</span></label><div class="bar"><i style="width:88%"></i></div></div>
+        <div class="bar-row"><label><span>Tandoor Momos</span><span>35</span></label><div class="bar"><i style="width:72%"></i></div></div>
+        <div class="bar-row"><label><span>Noodles</span><span>21</span></label><div class="bar"><i style="width:46%"></i></div></div>
+        <div class="bar-row"><label><span>Burger</span><span>12</span></label><div class="bar"><i style="width:28%"></i></div></div>
+        <div class="scr-btn">₹ Aaj ka total dekho</div>
+      </div></div>
+    </article>
+    <article class="proj">
+      <div><div class="tag"><span class="ico">☕</span> DEMO · CAFE WEBSITE</div>
+      <h3>Cafe Demo Website</h3>
+      <p>Client ko dikhane ke liye banaya gaya cafe demo — menu, photos aur order button ke saath. Dukaan wale ko pehle demo, phir deal.</p>
+      <div class="chips"><span class="chip">Demo-first pitch</span><span class="chip">Mobile friendly</span></div>
+      <div class="go"><a class="btn solid" target="_blank" rel="noopener" href="https://github.com/divyanshu483-lgtm/developer-portfolio">GitHub par dekho <span class="arr">↗</span></a></div></div>
+      <div class="phone"><div class="screen"><div class="notch"></div>
+        <div class="scr-head">Cafe Menu</div><div class="scr-sub">Coffee · Snacks · Shakes</div>
+        <div class="dish"><div class="ph" style="background:linear-gradient(140deg,#8a5a3b,#4a2c17)"></div><div><b>Cold Coffee</b><span>₹149</span></div></div>
+        <div class="dish"><div class="ph" style="background:linear-gradient(140deg,#e8c766,#b98a2e)"></div><div><b>Cheese Sandwich</b><span>₹119</span></div></div>
+        <div class="dish"><div class="ph" style="background:linear-gradient(140deg,#d98a9e,#8a4356)"></div><div><b>Strawberry Shake</b><span>₹169</span></div></div>
+        <div class="scr-btn">Table Book Karo</div>
+      </div></div>
+    </article>
+  </div>
+  <a class="back" data-back>← Back to the doors</a>
+</div></div>
+
+<!-- ===== JARVIS PAGE ===== -->
+<div class="page" id="page-jarvis"><div class="wrap">
+  <h2>JARVIS &amp; Apps</h2>
+  <p class="sub">Iron Man wala sapna, apne phone par. Awaaz se baat karne wala assistant — Termux, Python aur web app, dono roop mein.</p>
+  <div class="stack">
+    <article class="proj">
+      <div><div class="tag"><span class="ico">🤖</span> WEB APP · VOICE ASSISTANT</div>
+      <h3>JARVIS Web App</h3>
+      <p>Ghoomta hua crystal orb, "Jarvis" bolte hi sunta hai, gehri awaaz mein jawab, gaane, stocks, padhai mein madad — chaar bhashaon mein: Hindi, English, Punjabi, Odia.</p>
+      <div class="chips"><span class="chip">Voice wake word</span><span class="chip">4 languages</span><span class="chip">Live stocks</span><span class="chip">Music</span></div>
+      <div class="go"><a class="btn solid" target="_blank" rel="noopener" href="https://divyanshu483-lgtm.github.io/developer-portfolio/jarvis.html">JARVIS kholo <span class="arr">↗</span></a></div></div>
+      <div class="phone"><div class="screen"><div class="notch"></div>
+        <div class="orb"></div>
+        <div style="text-align:center;font-weight:800">J A R V I S</div>
+        <div class="scr-sub" style="text-align:center;padding:0">Haan ji sir, kya kaam hai?</div>
+        <div class="wave"><i></i><i style="animation-delay:.1s"></i><i style="animation-delay:.2s"></i><i style="animation-delay:.3s"></i><i style="animation-delay:.4s"></i><i style="animation-delay:.5s"></i><i style="animation-delay:.6s"></i></div>
+      </div></div>
+    </article>
+    <article class="proj">
+      <div><div class="tag"><span class="ico">📱</span> ANDROID · TERMUX + PYTHON</div>
+      <h3>Phone Control Engine</h3>
+      <p>Termux par chalne wala asli engine — flashlight, WiFi, call, battery, fingerprint lock, yaadein aur reminders. Phone ke andar ka kaam, awaaz ke ishare par.</p>
+      <div class="chips"><span class="chip">Termux:API</span><span class="chip">Python</span><span class="chip">Fingerprint gate</span></div>
+      <div class="go"><a class="btn solid" target="_blank" rel="noopener" href="https://github.com/divyanshu483-lgtm">GitHub dekho <span class="arr">↗</span></a></div></div>
+      <div class="phone"><div class="screen"><div class="notch"></div>
+        <div class="scr-head">Jarvis, suno</div><div class="scr-sub">Phone control · live</div>
+        <div class="chat-b me">Jarvis, flashlight on karo</div>
+        <div class="chat-b ai">Ho gaya sir, torch jal gayi 🔦</div>
+        <div class="chat-b me">Battery kitni hai?</div>
+        <div class="chat-b ai">78% hai sir, shaam tak chalegi.</div>
+        <div class="scr-btn">🎙 Bol kar hukum do</div>
+      </div></div>
+    </article>
+  </div>
+  <a class="back" data-back>← Back to the doors</a>
+</div></div>
+
+<!-- ===== DESIGN PAGE ===== -->
+<div class="page" id="page-design"><div class="wrap">
+  <h2>Design</h2>
+  <p class="sub">Boring hero section nahi chalega. Bade letters, floating cheezein, bento dabbe, smooth animation — website dekhte hi "wah" nikle.</p>
+  <div class="stack">
+    <article class="proj">
+      <div><div class="tag"><span class="ico">🎨</span> UI DESIGN · ANIMATION</div>
+      <h3>GY Chaap ka Bold Design</h3>
+      <p>Dark hero, huge G Y CHAAP letters, floating momos plate, chalti hui menu strip, rang-birange bento dabbe aur fly-to-cart animation. Example video dekh kar waisa hi banaya.</p>
+      <div class="chips"><span class="chip">Bold typography</span><span class="chip">Bento grid</span><span class="chip">Fly-to-cart</span><span class="chip">Marquee</span></div>
+      <div class="go"><a class="btn solid" target="_blank" rel="noopener" href="https://divyanshu483-lgtm.github.io/developer-portfolio/order.html">Design live dekho <span class="arr">↗</span></a></div></div>
+      <div class="phone"><div class="screen"><div class="notch"></div>
+        <div class="scr-head" style="font-size:21px;line-height:1.1">G Y<br>CHAAP</div><div class="scr-sub">CORNER · Samalkha</div>
+        <div class="swatch">
+          <div style="background:#d98a4e;color:#2a1607">AAJ KA<br>SPECIAL</div>
+          <div style="background:#a9cba4;color:#16211a">FREE<br>DELIVERY</div>
+          <div style="background:#3f7fc4;color:#eaf3fd">4.5 KM<br>RANGE</div>
+          <div style="background:#e8c766;color:#4a3a08">GAME<br>KHELO</div>
+        </div>
+        <div class="scr-btn">Order Now</div>
+      </div></div>
+    </article>
+    <article class="proj">
+      <div><div class="tag"><span class="ico">🚪</span> THIS WEBSITE · PORTFOLIO</div>
+      <h3>Ye Portfolio Khud</h3>
+      <p>Spiral notebook par badalta role, khulne wale arched darwaze, stack hote project cards aur green timeline — ye page bhi mera design kaam hai.</p>
+      <div class="chips"><span class="chip">3D doors</span><span class="chip">Page-flip role</span><span class="chip">Stacked cards</span></div>
+      <div class="go"><a class="btn solid" data-back>Darwaze phir dekho <span class="arr">↗</span></a></div></div>
+      <div class="phone"><div class="screen"><div class="notch"></div>
+        <div class="scr-head">Magic happens<br>behind the doors</div>
+        <div style="display:flex;gap:8px;margin:18px 14px">
+          <div style="flex:1;height:150px;border-radius:60px 60px 8px 8px;background:linear-gradient(160deg,#3f7fc4,#2c5f9c)"></div>
+          <div style="flex:1;height:150px;border-radius:60px 60px 8px 8px;background:linear-gradient(160deg,#5a6672,#414c56)"></div>
+          <div style="flex:1;height:150px;border-radius:60px 60px 8px 8px;background:linear-gradient(160deg,#a9cba4,#86ab82)"></div>
+          <div style="flex:1;height:150px;border-radius:60px 60px 8px 8px;background:linear-gradient(160deg,#d98a4e,#bc6c36)"></div>
+        </div>
+        <div class="scr-btn">Darwaza kholo</div>
+      </div></div>
+    </article>
+  </div>
+  <a class="back" data-back>← Back to the doors</a>
+</div></div>
+
+<!-- ===== AI PAGE ===== -->
+<div class="page" id="page-ai"><div class="wrap">
+  <h2>AI Projects</h2>
+  <p class="sub">BTech CSE AI &amp; ML ki padhai, sirf kitaabon mein nahi — data saaf karna, chart banana aur Python se jawab nikaalna.</p>
+  <div class="stack">
+    <article class="proj">
+      <div><div class="tag"><span class="ico">📊</span> CAPSTONE · PYTHON + DATA</div>
+      <h3>Student Feedback Survey Analysis</h3>
+      <p>Google Form se khud data ikattha kiya, ratings ko numbers mein badla, course-wise average, category counts, pie-bar charts aur top teen sudhaar ke sujhaav.</p>
+      <div class="chips"><span class="chip">Python</span><span class="chip">NumPy · Pandas</span><span class="chip">Charts</span></div>
+      <div class="go"><a class="btn solid" target="_blank" rel="noopener" href="https://github.com/divyanshu483-lgtm/student-feedback-survey-analysis">Project dekho <span class="arr">↗</span></a></div></div>
+      <div class="phone"><div class="screen"><div class="notch"></div>
+        <div class="scr-head">Feedback Analysis</div><div class="scr-sub">40+ responses · course-wise</div>
+        <div class="bar-row"><label><span>Teaching</span><span>4.2</span></label><div class="bar"><i style="width:84%"></i></div></div>
+        <div class="bar-row"><label><span>Labs</span><span>3.9</span></label><div class="bar"><i style="width:78%"></i></div></div>
+        <div class="bar-row"><label><span>Library</span><span>3.4</span></label><div class="bar"><i style="width:68%"></i></div></div>
+        <div class="bar-row"><label><span>Canteen</span><span>2.9</span></label><div class="bar"><i style="width:58%"></i></div></div>
+        <div class="scr-btn">Report kholo</div>
+      </div></div>
+    </article>
+    <article class="proj">
+      <div><div class="tag"><span class="ico">🎓</span> WEB DEV CAPSTONE</div>
+      <h3>EduSpark</h3>
+      <p>Web Development capstone — padhai ke liye banayi gayi website, HTML, CSS aur JavaScript ke saath, GitHub par code ke saath jama ki gayi.</p>
+      <div class="chips"><span class="chip">HTML · CSS · JS</span><span class="chip">GitHub</span></div>
+      <div class="go"><a class="btn solid" target="_blank" rel="noopener" href="https://github.com/divyanshu483-lgtm/capstone-divyanshu-mishra-lab5">Code dekho <span class="arr">↗</span></a></div></div>
+      <div class="phone"><div class="screen"><div class="notch"></div>
+        <div class="scr-head">EduSpark</div><div class="scr-sub">Seekho, samjho, aage badho</div>
+        <div class="dish"><div class="ph" style="background:linear-gradient(140deg,#3f7fc4,#173a5e)"></div><div><b>Python Basics</b><span>12 lessons</span></div></div>
+        <div class="dish"><div class="ph" style="background:linear-gradient(140deg,#a9cba4,#4c6650)"></div><div><b>Web Dev</b><span>9 lessons</span></div></div>
+        <div class="dish"><div class="ph" style="background:linear-gradient(140deg,#d98a4e,#8a4b1f)"></div><div><b>Maths</b><span>8 lessons</span></div></div>
+        <div class="scr-btn">Seekhna shuru karo</div>
+      </div></div>
+    </article>
+  </div>
+  <a class="back" data-back>← Back to the doors</a>
+</div></div>
 
 <script>
-const roles=["Website Developer 💻","AI & ML Student 🧠","JARVIS Builder 🤖","Local Business ka dost 🏪"];
-const roleEl=document.getElementById('role');let ri=0,ci=0,del=false;
-(function type(){const w=roles[ri];roleEl.textContent=w.slice(0,ci);
- if(!del){ci++;if(ci>w.length){del=true;return setTimeout(type,1500)}}
- else{ci--;if(ci===0){del=false;ri=(ri+1)%roles.length}}
- setTimeout(type,del?38:78)})();
-
-const mqItems=["WEBSITES ✦","FOOD ORDERING ✦","QR MENU ✦","WHATSAPP ORDER ✦","JARVIS ✦","AI & ML ✦","ADMIN PANEL ✦","DIVYANSHU MISHRA ✦"];
-document.getElementById('mq').innerHTML=(mqItems.join(' ')+' ').repeat(4).split(' ').filter(Boolean).map(t=>'<span>'+t+'</span>').join('');
-
-document.querySelectorAll('.words').forEach(h=>{
- h.innerHTML=h.textContent.trim().split(' ').map((w,i)=>'<span class="word" style="transition-delay:'+(i*0.09)+'s">'+w+'</span>').join(' ')});
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.18});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-
-const doors=[
- {cls:'d1',num:'01',title:'Websites 🌐',inside:'🛵',head:'Live ordering websites',sub:'Tap karke projects dekho',projects:[
-   {tag:'Live Client Work',name:'G Y Chaap Corner',desc:'132 dishes photo ke saath, cart, 4.5 km location check, 20-min timer, waiting game aur WhatsApp par seedha order. QR scan karo, order karo.',link:'https://divyanshu483-lgtm.github.io/developer-portfolio/order.html',btn:'🛵 Live website kholo'},
-   {tag:'Owner Panel',name:'Chaap Corner Admin',desc:'Dukaan wale ke liye alag website — aaj ki bikri, sabse zyada bikne wali dish, orders ka hisaab.',link:'https://divyanshu483-lgtm.github.io/developer-portfolio/admin.html',btn:'👑 Admin dekho'}]},
- {cls:'d2',num:'02',title:'Apps & JARVIS 🤖',inside:'🦾',head:'Mera apna JARVIS',sub:'Voice assistant, phone ke andar',projects:[
-   {tag:'Live Web App',name:'JARVIS Web',desc:'Rotating crystal orb, wake word, awaaz mein jawab, music, stocks, study help — browser mein chalta hai, phone mein install bhi hota hai.',link:'https://divyanshu483-lgtm.github.io/developer-portfolio/jarvis.html',btn:'🤖 JARVIS kholo'},
-   {tag:'Android · Termux',name:'JARVIS Phone Engine',desc:'Termux + Python se bana voice assistant — flashlight, call, music, reminders, sab awaaz se. Mere phone mein rehta hai.',link:'https://github.com/divyanshu483-lgtm',btn:'💻 GitHub dekho'}]},
- {cls:'d3',num:'03',title:'Design 🎨',inside:'✨',head:'Design jo bikta hai',sub:'Bold type, animation, bento',projects:[
-   {tag:'Design Study',name:'Boring Hero? Kabhi nahi',desc:'Bade bold letters, floating product, bento dabbe, diagonal photo, scroll animation — har website mein designer + animator dono ki soch.',link:'https://divyanshu483-lgtm.github.io/developer-portfolio/order.html',btn:'🎨 Design live dekho'},
-   {tag:'Demo',name:'Café Demo Website',desc:'Café owners ko dikhane ke liye banaya gaya demo — pehle demo, pasand aaye to asli website.',link:'https://github.com/divyanshu483-lgtm',btn:'💻 GitHub dekho'}]},
- {cls:'d4',num:'04',title:'AI Projects 🧠',inside:'📊',head:'Data aur AI ki duniya',sub:'College projects, asli kaam',projects:[
-   {tag:'Capstone',name:'Student Feedback Analysis',desc:'Python se survey data saaf kiya, ratings ka analysis, charts aur report — CSE capstone project, GitHub par code ke saath.',link:'https://github.com/divyanshu483-lgtm/student-feedback-survey-analysis',btn:'📊 Project dekho'},
-   {tag:'Web Dev',name:'EduSpark',desc:'Web development capstone — HTML, CSS, JavaScript se bani poori website, GitHub par live code.',link:'https://github.com/divyanshu483-lgtm/capstone-divyanshu-mishra-lab5',btn:'💻 Code dekho'}]}
-];
-const grid=document.getElementById('doorGrid'),panel=document.getElementById('panel');
-doors.forEach((d,i)=>{
- const w=document.createElement('div');w.className='doorwrap reveal';w.style.transitionDelay=(i*0.1)+'s';
- w.innerHTML='<div class="doorframe"><div class="doorinside"><div class="big">'+d.inside+'</div><b>'+d.head+'</b><span>'+d.sub+'</span></div>'
-  +'<div class="door '+d.cls+'"><div class="num">'+d.num+'</div><h3>'+d.title+'</h3><div class="open-hint">Darwaza kholo →</div><div class="knob"></div></div></div>';
- w.onclick=()=>{
-  document.querySelectorAll('.doorwrap').forEach(x=>x.classList.remove('open'));w.classList.add('open');
-  panel.innerHTML='<h3 style="font-family:Syne;font-size:1.5rem">'+d.title+'</h3><div class="projgrid">'
-   +d.projects.map(p=>'<div class="proj tilt"><div class="tag">'+p.tag+'</div><h4>'+p.name+'</h4><p>'+p.desc+'</p><a href="'+p.link+'" target="_blank" rel="noopener">'+p.btn+'</a></div>').join('')+'</div>';
-  panel.classList.add('show');bindTilt(panel);
-  setTimeout(()=>panel.scrollIntoView({behavior:'smooth',block:'nearest'}),350);
- };
- grid.appendChild(w);io.observe(w);
-});
-
-function bindTilt(scope){
- (scope||document).querySelectorAll('.tilt').forEach(card=>{
-  if(card.dataset.tilt)return;card.dataset.tilt=1;
-  card.addEventListener('pointermove',e=>{
-   const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
-   card.style.transform='perspective(800px) rotateY('+(x*10)+'deg) rotateX('+(-y*10)+'deg) translateY(-4px)'});
-  card.addEventListener('pointerleave',()=>card.style.transform='');
- });
-}
-bindTilt(document);
-
-const glow=document.getElementById('glow');
-addEventListener('pointermove',e=>{glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px'});
-addEventListener('scroll',()=>{
- const y=scrollY;
- document.querySelectorAll('[data-parallax]').forEach(el=>{
-  el.style.translate='0 '+(y*parseFloat(el.dataset.parallax))+'px'});
-},{passive:true});
+// live clock + date
+function tick(){var d=new Date();
+ document.getElementById('clock').textContent=d.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
+ document.getElementById('date').textContent=d.toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});}
+tick();setInterval(tick,20000);
+// notebook role flip
+var roles=[['Website Developer','dukaan ke liye live ordering website'],['AI & ML Student','BTech CSE · K.R. Mangalam University'],['JARVIS Builder','phone par awaaz wala assistant'],['Freelancer','pehle demo, phir deal']];
+var ri=0,nb=document.getElementById('nbPage');
+setInterval(function(){nb.classList.remove('flip');void nb.offsetWidth;nb.classList.add('flip');
+ setTimeout(function(){ri=(ri+1)%roles.length;document.getElementById('nbRole').textContent=roles[ri][0];document.getElementById('nbSub').textContent=roles[ri][1];},300);},3400);
+// reveal on scroll
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.14});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+// door pages
+var home=document.getElementById('homeView');
+function setNav(k){document.querySelectorAll('nav .links a').forEach(function(a){a.classList.toggle('on',a.dataset.nav===k);});}
+function openPage(k){document.querySelectorAll('.page').forEach(function(p){p.classList.remove('show');});
+ var pg=document.getElementById('page-'+k);if(!pg)return;
+ home.style.display='none';pg.classList.add('show');window.scrollTo({top:0});setNav(k);}
+function goHome(anchor){document.querySelectorAll('.page').forEach(function(p){p.classList.remove('show');});
+ home.style.display='';setNav(anchor==='story'?'story':anchor==='contact'?'contact':'home');
+ if(anchor){var t=document.getElementById(anchor);if(t)setTimeout(function(){t.scrollIntoView({behavior:'smooth'});},30);}
+ else window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('.door-scene').forEach(function(d){
+ d.addEventListener('click',function(){d.classList.add('open');
+  setTimeout(function(){openPage(d.dataset.open);d.classList.remove('open');},620);});});
+document.querySelectorAll('[data-back]').forEach(function(b){b.addEventListener('click',function(){goHome('doors');});});
+document.querySelectorAll('nav .links a').forEach(function(a){a.addEventListener('click',function(){
+ var k=a.dataset.nav;
+ if(k==='home')goHome();else if(k==='story'||k==='contact')goHome(k);else openPage(k);});});
 </script>
 </body>
 </html>
