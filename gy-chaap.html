@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>G Y Chaap Corner — Order Online | Samalkha, New Delhi</title>
-<meta name="description" content="G Y Chaap Corner Samalkha — Chaap, Momos, Noodles, Tandoori. 4.5 km ke andar free delivery.">
+<meta name="description" content="G Y Chaap Corner Samalkha — Chaap, Momos, Noodles, Tandoori. 2 km tak free delivery, 2 km se zyada par ₹50 delivery charge.">
 <style>*{box-sizing:border-box;margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
 :root{--purple:#6d28a8;--deep:#2a0a45;--orange:#ff7a1a;--yellow:#ffc21c;--bg:#fff7ef;--ink:#241432}
 html{scroll-behavior:smooth}body{background:var(--bg);color:var(--ink)}
@@ -212,16 +212,29 @@ button:active,.cta:active{transform:scale(.94)}
 .trackactions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .trackactions button{border-radius:99px;padding:13px 8px;font-weight:1000;cursor:pointer}
 .vieworderbtn{background:#241432;color:#fff;border:3px solid #241432}
+
+.searchwrap{position:sticky;top:10px;z-index:60}
+.searchcount{font-weight:800;color:#6d28a8;margin:8px 4px 0;min-height:20px}
+.billrow{display:flex;justify-content:space-between;padding:6px 0;font-weight:800}
+.payhint{font-weight:800;color:#9a3412;background:#ffedd5;border-radius:12px;padding:10px}
+.paybox{margin:16px 0;background:#faf5ff;border:3px solid #241432;border-radius:20px;padding:16px}
+.payopts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.payopt{padding:14px 8px;border-radius:99px;border:3px solid #241432;background:#fff;font-weight:1000;cursor:pointer}
+.payopt.sel{background:#241432;color:#ffd166}
+.upiqr{width:210px;height:210px;margin:14px auto;background:#fff;border:3px dashed #6d28a8;border-radius:18px;display:grid;place-items:center;font-weight:900;color:#6d28a8;padding:16px;text-align:center}
+.upiqr img{width:100%;height:100%;object-fit:contain}
+.upi-btn{display:block;background:#6d28a8;color:#fff;font-weight:1000;text-align:center;padding:14px;border-radius:99px;text-decoration:none}
+.card{transition:transform .25s ease,box-shadow .25s ease}.card:hover{transform:translateY(-6px)}
 </style></head><body>
 <div class="demo-note">📱 Order WhatsApp par dukaan ko seedha jayega — order place karke green WhatsApp button dabao, phir Send karo.</div>
 <header class="hero">
 <nav class="topnav"><div class="logo">G Y <span>CHAAP</span> CORNER</div>
-<div class="navlinks"><a href="#menu">Menu</a><a href="#" onclick="openMyOrders();return false">🧾 Mera Order</a><a href="#gameSec">Game</a><a href="gy-chaap-admin.html">Owner</a><a class="hot" href="tel:9716173555">📞 Order Karo</a></div></nav>
+<div class="navlinks"><a href="#menu">Menu</a><a href="#" onclick="openMyOrders();return false">🧾 Mera Order</a><a href="#gameSec">Game</a><a class="hot" href="tel:9716173555">📞 Order Karo</a></div></nav>
 <div class="ring"></div>
 <div class="hero-type"><span class="l1">G Y CHAAP</span><span class="l2">CORNER</span></div>
-<img class="hero-plate" src="https://static.vecteezy.com/system/resources/previews/013/754/813/large_2x/tandoori-momo-veg-or-non-veg-in-red-and-cream-sauce-served-with-sauce-nepal-and-tibet-recipe-free-photo.jpg" alt="Tandoori Momos plate">
+<img class="hero-plate" src="https://lh3.googleusercontent.com/JJFsRGIKlTgo9gUPzsHMSvd04aN9CTtSV6vemM99_P1CWwK2h0K1thCTePWViedBPfNwYgAAqfq0AyRkqLJx3j8341pJ-ubks0fkgB7J=s0-rw" alt="Tandoori Momos plate">
 <p class="tag">Chaap • Momos • Noodles • Tandoori — garam, fresh, 15–20 minute mein ghar par!</p>
-<div class="pillrow"><span class="pill yellow">🛵 FREE DELIVERY • 4.5 KM</span>
+<div class="pillrow"><span class="pill yellow">🛵 2 KM TAK FREE DELIVERY</span><span class="pill glass">2 KM+ • ₹50 CHARGE</span>
 <a class="pill orange" href="#menu">Order Now ↓</a>
 <a class="pill glass" href="tel:9716173555">📞 9716173555</a></div>
 <p class="addr" id="shopAddr"></p><p class="phones" id="shopPhones"></p>
@@ -231,15 +244,15 @@ button:active,.cta:active{transform:scale(.94)}
 <div class="box special"><img src="https://lh3.googleusercontent.com/JJFsRGIKlTgo9gUPzsHMSvd04aN9CTtSV6vemM99_P1CWwK2h0K1thCTePWViedBPfNwYgAAqfq0AyRkqLJx3j8341pJ-ubks0fkgB7J=s0-rw" alt="Malai Masala Chaap"><div class="shade"></div>
 <div class="in"><span class="tagpill">⭐ AAJ KA SPECIAL</span><h3>Malai Masala Chaap</h3>
 <p>Creamy, smoky, dukaan ki sabse mashhoor plate.</p><span class="pricepill">Half ₹130 • Full ₹200</span></div></div>
-<div class="box delivery diag"><span class="tagpill">🛵 DELIVERY</span><h3>Free Delivery</h3><p>15–20 minute mein garam khana ghar par.</p></div>
-<div class="box radius"><span class="tagpill">📍 AREA</span><h3>4.5 KM</h3><p>Samalkha ke aas-paas har gali mein.</p></div>
+<div class="box delivery diag"><span class="tagpill">🛵 DELIVERY</span><h3>2 KM Free</h3><p>2 km se zyada par sirf ₹50 delivery charge. 15–20 minute mein garam khana.</p></div>
+<div class="box radius"><span class="tagpill">📍 AREA</span><h3>4.5 KM Tak</h3><p>Samalkha ke aas-paas delivery. 2 km tak free, uske baad ₹50.</p></div>
 <div class="box best"><span class="tagpill">🔥 BESTSELLER</span><h3>Veg Tandoor Momos</h3><p>Smoky tandoor + chutney.</p><span class="pricepill">₹110 / ₹170</span></div>
 <a class="box gamebox diag" href="#gameSec"><span class="tagpill">🎮 WAIT GAME</span><h3>Game Khelo</h3><p>Order aane tak chaap catch karo!</p></a>
 <div class="box contact"><span class="tagpill">📞 ORDER</span><h3>Call Karo</h3><p>9716173555<br>7011260144 • 9643131415</p></div>
 </section>
 <h2 class="sec-title">Poora <span>Menu</span></h2>
+<div class="searchwrap"><input id="search" type="search" autocomplete="off" maxlength="60" placeholder="🔍 Dish search karo… momos, chaap, noodles"><p id="searchCount" class="searchcount"></p></div>
 <nav class="catbar" id="catbar"></nav>
-<div class="searchwrap"><input id="search" type="search" placeholder="🔍 Dish dhoondho… jaise momos, chaap, noodles"></div>
 <main id="menu"></main>
 <section class="mapsec"><h2>📍 Dukaan ki Location</h2><iframe id="mapFrame" loading="lazy" title="Shop location map" style="width:100%;height:300px;border:0;border-radius:14px"></iframe></section>
 <section class="gamesec diagsec" id="gameSec"><h2>🎮 Order ka wait karte hue game khelo!</h2>
@@ -253,11 +266,11 @@ button:active,.cta:active{transform:scale(.94)}
 <div id="myOrdersList"></div></div></div>
 <div id="cartModal" class="modal hidden"><div class="sheet"><button class="close" data-close>✕</button>
 <h2>🛒 Tumhara Order</h2><div id="cartItems"></div>
-<div class="totalrow">Total: <b>₹<span id="sheetTotal">0</span></b> <small>(delivery free)</small></div>
-<input id="custName" placeholder="Tumhara naam *"><input id="custPhone" placeholder="Mobile number *" inputmode="tel" maxlength="13">
-<textarea id="custAddress" placeholder="Poora address (ghar no, gali, landmark) *"></textarea>
+<div class="billrow"><span>Khana total</span><b>₹<span id="sheetSubtotal">0</span></b></div><div class="billrow"><span>Delivery</span><b id="deliveryNote">Location check par pata chalega</b></div><div class="totalrow">Total: <b>₹<span id="sheetTotal">0</span></b></div><p class="payhint">🛵 2 km tak delivery FREE • 2 km se zyada (4.5 km tak) ₹50 charge</p>
+<input id="custName" placeholder="Tumhara naam *" maxlength="60" autocomplete="name"><input id="custPhone" placeholder="Mobile number *" inputmode="tel" maxlength="13">
+<textarea id="custAddress" placeholder="Poora address (ghar no, gali, landmark) *" maxlength="300"></textarea>
 <button id="locBtn" class="btn ghost">📍 Meri Live Location Check Karo</button><p id="locMsg" class="locmsg"></p>
-<label style="display:block;margin:8px 0;font-size:14px"><input type="checkbox" id="demoSkip"> 🧪 Demo test ke liye location skip karo (sirf test)</label>
+<label id="demoSkipWrap" class="hidden" style="display:block;margin:8px 0;font-size:14px"><input type="checkbox" id="demoSkip"> 🧪 Demo test ke liye location skip karo (sirf test)</label>
 <button id="placeBtn" class="btn big">✅ Order Place Karo</button>
 <div id="outRange" class="outrange hidden"><b>⚠️ Tum delivery range (4.5 km) ke bahar ho.</b><br>Delivery yahan nahi ho payegi, par dukaan se baat kar sakte ho — shayad pickup ya koi aur tareeka ho jaye:<br>
 <a class="wa" id="outWa" href="#" target="_blank" rel="noopener">💬 WhatsApp par baat karo</a><a class="call" href="tel:9716173555">📞 Call 9716173555</a></div></div></div>
@@ -265,12 +278,15 @@ button:active,.cta:active{transform:scale(.94)}
 <h2 id="trackTitle">🎉 Order Place Ho Gaya!</h2><p id="trackInfo"></p><div class="timer" id="timer">20:00</div>
 <a id="waOrderBtn" class="wa-btn" href="#" target="_blank" rel="noopener">💬 WhatsApp par Order Bhejo</a>
 <p class="wa-note">👆 Ye button dabao, WhatsApp khulega — wahan <b>Send</b> dabate hi order dukaan wale ke phone par pahunch jayega.</p>
+<div class="paybox"><h3>💳 Payment kaise karoge?</h3>
+<div class="payopts"><button id="payCod" class="payopt sel">💵 Cash on Delivery</button><button id="payUpi" class="payopt">📱 Online UPI</button></div>
+<div id="upiBox" class="hidden"><div id="upiQr" class="upiqr"></div><p id="upiMsg" class="wa-note"></p><a id="upiPayBtn" class="upi-btn hidden" href="#">📱 UPI App se Pay Karo</a><p class="wa-note">Payment ke baad screenshot WhatsApp par bhej dena.</p></div></div>
 <div class="trackactions"><button id="viewOrderBtn" class="vieworderbtn">🧾 Order Dekho</button>
 <button id="trackCancelBtn" class="cancelbtn" style="margin-top:0">❌ Cancel Karo</button></div>
 <p id="trackStatus">Khana ban raha hai…</p><div class="bar"><div id="barFill"></div></div>
 <p>Tab tak game khelo 👇</p><button class="btn" id="goGame">🎮 Game Khelo</button></div></div>
 <footer><p><b>G Y CHAAP CORNER</b></p><p id="footAddr"></p><p id="footPhones"></p>
-<p><a href="gy-chaap-admin.html">Owner (Admin) Demo</a></p></footer>
+<p>🔒 Owner page sirf dukaan wale ke paas hai.</p></footer>
 <script>
 const DATA={
  "shop": {
@@ -282,6 +298,9 @@ const DATA={
    "9643131415"
   ],
   "deliveryRadiusKm": 4.5,
+  "freeRadiusKm": 2,
+  "deliveryCharge": 50,
+  "upiId": "",
   "deliveryMinutes": 20,
   "lat": 28.585,
   "lng": 77.093
@@ -378,7 +397,7 @@ const DATA={
    "full": 230,
    "desc": "Kurkure Chaap - G Y Chaap Corner special, fresh aur garam.",
    "emoji": "🍢",
-   "img": "https://lh3.googleusercontent.com/U5JuuWT1in4_8_IXpktlgPBzCBagDL_Q5LtIrkfz2rl_F0nvPR6OGo_7D37dusjvxOsO48AZMvXnGacb2vJO8h2C-C9JRg_w-3HF84eE=s0-rw"
+   "img": "https://lh3.googleusercontent.com/tgrx8nr04ksdDSwuuxlxSIpHK5sy0UmgSxqNJr8uq9LAj_8__NXRaBcbwjkbVdBaH5m9g9OoOImmVfOwjY6-kmtBxGNHpzQVKwfDyVo=s0-rw"
   },
   {
    "id": 9,
@@ -1098,7 +1117,7 @@ const DATA={
    "full": 170,
    "desc": "Veg Tandoor Momos - G Y Chaap Corner special, fresh aur garam.",
    "emoji": "🥟",
-   "img": "https://static.vecteezy.com/system/resources/previews/013/754/813/large_2x/tandoori-momo-veg-or-non-veg-in-red-and-cream-sauce-served-with-sauce-nepal-and-tibet-recipe-free-photo.jpg"
+   "img": "https://lh3.googleusercontent.com/JJFsRGIKlTgo9gUPzsHMSvd04aN9CTtSV6vemM99_P1CWwK2h0K1thCTePWViedBPfNwYgAAqfq0AyRkqLJx3j8341pJ-ubks0fkgB7J=s0-rw"
   },
   {
    "id": 81,
@@ -1655,17 +1674,20 @@ function selSize(btn,id,size){sel[id]=size;btn.parentElement.querySelectorAll('b
 function add(id,d){
   const it=DATA.items.find(i=>i.id===id);const size=sel[id]||'full';const key=id+'_'+size;
   cart[key]=cart[key]||{id,name:it.name,size,price:price(it,size),qty:0};
-  cart[key].qty+=d;if(cart[key].qty<=0)delete cart[key];
+  cart[key].qty=Math.min(20,cart[key].qty+d);if(cart[key].qty<=0)delete cart[key];
   refreshCart();
 }
 function cartList(){return Object.values(cart)}
+function esc(x){return String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function deliveryFee(dist){if(dist==null)return 0;return dist<=shop.freeRadiusKm?0:shop.deliveryCharge}
+function deliveryText(dist){if(dist==null)return 'Location check par pata chalega';return dist<=shop.freeRadiusKm?'FREE (2 km ke andar)':'₹'+shop.deliveryCharge+' (2 km se zyada)'}
 function refreshCart(){
   const list=cartList();const n=list.reduce((a,i)=>a+i.qty,0);const tot=list.reduce((a,i)=>a+i.qty*i.price,0);
-  $('cartBtn').classList.toggle('hidden',n===0);$('cartCount').textContent=n;$('cartTotal').textContent=tot;$('sheetTotal').textContent=tot;
+  const fee=deliveryFee(custLoc?custLoc.distanceKm:null);$('cartBtn').classList.toggle('hidden',n===0);$('cartCount').textContent=n;$('cartTotal').textContent=tot+fee;const ss=$('sheetSubtotal');if(ss)ss.textContent=tot;$('sheetTotal').textContent=tot+fee;const dn=$('deliveryNote');if(dn)dn.textContent=deliveryText(custLoc?custLoc.distanceKm:null);
   DATA.items.forEach(it=>{const el=$('qty-'+it.id);if(el)el.textContent=list.filter(i=>i.id===it.id).reduce((a,i)=>a+i.qty,0)});
   $('cartItems').innerHTML=list.length?list.map(i=>`<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #eee"><span>${i.name} (${i.size}) × ${i.qty}</span><b>₹${i.qty*i.price}</b></div>`).join(''):'<p>Cart khaali hai</p>';
 }
-$('search').addEventListener('input',e=>render(e.target.value));
+$('search').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();render(q);const c=q?DATA.items.filter(i=>i.name.toLowerCase().includes(q)||i.category.toLowerCase().includes(q)).length:0;$('searchCount').textContent=q?(c?c+' dish mili: “'+q+'”':'“'+q+'” naam ki koi dish nahi mili 😅'):''});
 $('cartBtn').onclick=()=>{$('cartModal').classList.remove('hidden');refreshCart()};
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('.modal').classList.add('hidden'));
 function haversine(a,b,c,d){const R=6371,r=x=>x*Math.PI/180;const h=Math.sin(r(c-a)/2)**2+Math.cos(r(a))*Math.cos(r(c))*Math.sin(r(d-b)/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
@@ -1676,7 +1698,7 @@ function waMsg(o,out){
   if(o.distanceKm!=null)lines.push('Dukaan se doori: '+o.distanceKm+' km'+(out?' (4.5 km range ke BAHAR)':''));
   lines.push('','*Items:*');
   o.items.forEach(i=>lines.push('• '+i.name+' ('+(i.size==='half'?'Half':'Full')+') × '+i.qty+' = ₹'+(i.qty*i.price)));
-  lines.push('','*Total: ₹'+o.total+'* (delivery free)','Order time: '+new Date(o.time).toLocaleString('en-IN'));
+  lines.push('','Khana total: ₹'+(o.subtotal??o.total),'Delivery: '+((o.deliveryCharge||0)===0?'FREE':'₹'+o.deliveryCharge),'*Total: ₹'+o.total+'*','Payment: '+(o.payment==='upi'?'Online UPI':'Cash on Delivery'),'Order time: '+new Date(o.time).toLocaleString('en-IN'));
   return lines.join('\n');
 }
 function waLink(o,out){return 'https://wa.me/91'+shop.phones[0]+'?text='+encodeURIComponent(waMsg(o,out))}
@@ -1703,9 +1725,9 @@ function orderCardHTML(o){
   return `<div class="ordercard ${o.status==='cancelled'?'cancelled':''}">
   ${o.status==='cancelled'?'<div class="stamp">CANCELLED</div>':''}
   <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>🧾 ${o.id}</b><span class="statuspill ${o.status}">${statusLabel(o.status)}</span></div>
-  <p style="margin:8px 0">🕐 ${new Date(o.time).toLocaleString('en-IN')}<br>👤 ${o.name} • 📞 ${o.phone}<br>📍 ${o.address}${o.distanceKm!=null?' • '+o.distanceKm+' km':''}</p>
+  <p style="margin:8px 0">🕐 ${new Date(o.time).toLocaleString('en-IN')}<br>👤 ${esc(o.name)} • 📞 ${esc(o.phone)}<br>📍 ${esc(o.address)}${o.distanceKm!=null?' • '+o.distanceKm+' km':''}<br>💳 ${o.payment==='upi'?'Online UPI':'Cash on Delivery'} • Delivery: ${(o.deliveryCharge||0)===0?'FREE':'₹'+o.deliveryCharge}</p>
   ${cancellable&&left>0?`<span class="ordertimer">⏱️ Lagbhag ${mm}:${ss} mein pahunchega</span>`:''}
-  <div class="orderitems">${o.items.map(i=>`<div><span>${i.name} (${i.size==='half'?'Half':'Full'}) × ${i.qty}</span><b>₹${i.qty*i.price}</b></div>`).join('')}</div>
+  <div class="orderitems">${o.items.map(i=>`<div><span>${esc(i.name)} (${i.size==='half'?'Half':'Full'}) × ${i.qty}</span><b>₹${i.qty*i.price}</b></div>`).join('')}</div>
   <div style="display:flex;justify-content:space-between;font-size:18px"><span>Total</span><b>₹${o.total}</b></div>
   ${cancellable?`<button class="cancelbtn" onclick="cancelOrder('${o.id}')">❌ Order Cancel Karo</button>
   <p style="font-size:13px;font-weight:700;color:#9a3412">⚠️ Agar WhatsApp par order bhej diya tha, to cancel karne ke baad dukaan ko WhatsApp par batana zaroori hai — warna khana ban jayega.</p>`:''}
@@ -1728,14 +1750,14 @@ $('locBtn').onclick=()=>{
   navigator.geolocation.getCurrentPosition(p=>{
     custLoc={lat:p.coords.latitude,lng:p.coords.longitude};
     const dist=haversine(shop.lat,shop.lng,custLoc.lat,custLoc.lng);custLoc.distanceKm=+dist.toFixed(2);
-    $('locMsg').innerHTML=dist<=shop.deliveryRadiusKm?`✅ Tum dukaan se <b>${dist.toFixed(1)} km</b> door ho — delivery ho jayegi!`:`❌ Tum dukaan se <b>${dist.toFixed(1)} km</b> door ho. Delivery sirf ${shop.deliveryRadiusKm} km ke andar hai — neeche WhatsApp/Call ka option hai.`;$('outRange').classList.toggle('hidden',dist<=shop.deliveryRadiusKm);
+    $('locMsg').innerHTML=dist<=shop.freeRadiusKm?`✅ Tum dukaan se <b>${dist.toFixed(1)} km</b> door ho — delivery bilkul FREE!`:dist<=shop.deliveryRadiusKm?`✅ Tum dukaan se <b>${dist.toFixed(1)} km</b> door ho — delivery ho jayegi, ₹${shop.deliveryCharge} delivery charge lagega.`:`❌ Tum dukaan se <b>${dist.toFixed(1)} km</b> door ho. Delivery sirf ${shop.deliveryRadiusKm} km ke andar hai — neeche WhatsApp/Call ka option hai.`;$('outRange').classList.toggle('hidden',dist<=shop.deliveryRadiusKm);refreshCart();
   },()=>{$('locMsg').textContent='❌ Location nahi mili. Browser mein location permission ON karo.'},{timeout:10000});
 };
 $('demoSkip').onchange=e=>{demoSkip=e.target.checked;if(demoSkip)$('locMsg').textContent='🧪 Demo mode: location check skip — ye sirf test ke liye hai.'};
 $('placeBtn').onclick=()=>{
   const list=cartList();if(!list.length)return alert('Pehle cart mein kuch daalo');
   const name=$('custName').value.trim(),phone=$('custPhone').value.trim(),addr=$('custAddress').value.trim();
-  if(!name||phone.length<10||!addr)return alert('Naam, sahi mobile number aur address bharo');
+  if(!name||!/^[6-9]\d{9}$/.test(phone.replace(/\D/g,'').slice(-10))||!addr)return alert('Naam, sahi 10-digit mobile number aur address bharo');
   if(!demoSkip){
     if(!custLoc)return alert('Pehle 📍 Live Location Check dabao');
     if(custLoc.distanceKm>shop.deliveryRadiusKm){
@@ -1746,18 +1768,40 @@ $('placeBtn').onclick=()=>{
     }
   }
   const order={id:'GY'+Date.now().toString().slice(-6),time:new Date().toISOString(),name,phone,address:addr,
-    items:list,total:list.reduce((a,i)=>a+i.qty*i.price,0),status:'placed',
+    items:list,subtotal:list.reduce((a,i)=>a+i.qty*i.price,0),deliveryCharge:deliveryFee(custLoc?custLoc.distanceKm:null),total:list.reduce((a,i)=>a+i.qty*i.price,0)+deliveryFee(custLoc?custLoc.distanceKm:null),payment:'cod',status:'placed',
     distanceKm:custLoc?custLoc.distanceKm:null,lat:custLoc?custLoc.lat:null,lng:custLoc?custLoc.lng:null,demo:demoSkip};
   const orders=JSON.parse(localStorage.getItem('gy_orders')||'[]');orders.push(order);
   localStorage.setItem('gy_orders',JSON.stringify(orders));localStorage.setItem('gy_last_order',order.id);
   cart={};refreshCart();updateMyOrderBadge();$('cartModal').classList.add('hidden');showTrack(order);
 };
 let timerInt=null,currentTrackId=null;
+function wirePayment(order){
+  const cod=$('payCod'),upi=$('payUpi'),box=$('upiBox');
+  const draw=()=>{
+    cod.classList.toggle('sel',order.payment!=='upi');upi.classList.toggle('sel',order.payment==='upi');
+    box.classList.toggle('hidden',order.payment!=='upi');
+    if(order.payment==='upi'){
+      if(shop.upiId){
+        const upiUrl='upi://pay?pa='+encodeURIComponent(shop.upiId)+'&pn='+encodeURIComponent(shop.name)+'&am='+order.total+'&cu=INR&tn='+encodeURIComponent('Order '+order.id);
+        $('upiQr').innerHTML='<img alt="UPI QR" src="https://api.qrserver.com/v1/create-qr-code/?size=420x420&data='+encodeURIComponent(upiUrl)+'">';
+        $('upiMsg').textContent='QR scan karke ₹'+order.total+' pay karo — '+shop.upiId;
+        const b=$('upiPayBtn');b.href=upiUrl;b.classList.remove('hidden');
+      }else{
+        $('upiQr').textContent='📱 Dukaan ka UPI QR yahan lagega';
+        $('upiMsg').textContent='UPI ID judte hi QR live ho jayega. Abhi Cash on Delivery chun lo, ya dukaan ko WhatsApp par UPI ID pooch lo.';
+        $('upiPayBtn').classList.add('hidden');
+      }
+    }
+    $('waOrderBtn').href=order.status==='cancelled'?waCancelLink(order):waLink(order,false);
+  };
+  const setPay=m=>{order.payment=m;const os=getOrders();const o=os.find(x=>x.id===order.id);if(o){o.payment=m;saveOrders(os)}draw()};
+  cod.onclick=()=>setPay('cod');upi.onclick=()=>setPay('upi');draw();
+}
 function showTrack(order){
   currentTrackId=order.id;
   $('trackModal').classList.remove('hidden');
   $('trackTitle').textContent=order.status==='cancelled'?'❌ Order Cancel Ho Gaya':'🎉 Order Place Ho Gaya!';
-  $('trackInfo').innerHTML=`Order <b>${order.id}</b> • ₹${order.total} • ${order.name}`;
+  $('trackInfo').innerHTML=`Order <b>${esc(order.id)}</b> • ₹${order.total} • ${esc(order.name)}`;wirePayment(order);
   $('waOrderBtn').href=order.status==='cancelled'?waCancelLink(order):waLink(order,false);
   $('waOrderBtn').textContent=order.status==='cancelled'?'💬 WhatsApp par Cancel Batao':'💬 WhatsApp par Order Bhejo';
   $('trackCancelBtn').classList.toggle('hidden',order.status==='delivered'||order.status==='cancelled');
@@ -1794,6 +1838,7 @@ setTimeout(()=>render(),450);
 // Mera Order sirf button dabane par khulta hai; active order ho to
 // floating button par chhota badge dikhta hai. Status background mein
 // poll hota hai, UI home hi rehti hai.
+if(new URLSearchParams(location.search).get('demo')==='1')$('demoSkipWrap').classList.remove('hidden');
 updateMyOrderBadge();
 setInterval(updateMyOrderBadge,15000);
 addEventListener('storage',updateMyOrderBadge);
